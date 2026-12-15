@@ -88,6 +88,19 @@
     .hint { color: var(--muted); font-size: 14px; margin-top: 12px; }
     footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 28px; }
     footer a { color: var(--accent); }
+    .teams { display: flex; justify-content: space-between; gap: 12px; margin: 18px 0 4px; }
+    .teams div:last-child { text-align: right; }
+    .teams .name { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--hero-muted); }
+    .teams .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+    .teams .pts { font-size: 48px; font-weight: 800; line-height: 1.05; }
+    table.trip { width: 100%; border-collapse: collapse; margin-top: 18px; font-variant-numeric: tabular-nums; }
+    table.trip th { color: var(--hero-muted); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-align: right; padding: 0 0 6px 6px; }
+    table.trip th:nth-child(-n+2), table.trip td:nth-child(-n+2) { text-align: left; }
+    table.trip td { border-top: 1px solid rgba(255, 255, 255, 0.14); padding: 7px 0 7px 6px; text-align: right; color: var(--hero-muted); font-size: 15px; }
+    table.trip td.pos { width: 24px; padding-left: 0; font-weight: 800; }
+    table.trip td.who { color: var(--hero-text); font-weight: 600; overflow-wrap: anywhere; }
+    table.trip td.total { color: var(--hero-text); font-weight: 800; font-size: 17px; }
+    table.trip tr.lead td.pos, table.trip tr.lead td.who, table.trip tr.lead td.total { color: var(--lime); }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -106,6 +119,8 @@
       <h1 id="hero-title"></h1>
       <div class="score" id="hero-score" hidden></div>
       <p id="hero-body"></p>
+      <div class="teams" id="trip-teams" hidden></div>
+      <table class="trip" id="trip-table" hidden></table>
       <a class="btn btn-open" id="open" href="#"></a>
     </section>
 
@@ -151,7 +166,13 @@
           courseBody: function (city, holes) { return (city ? city + ' · ' : '') + holes + ' hull med par, indeks og slope, klar til å spille.'; },
           openCourse: 'Legg til banen i appen',
           haveApp: 'Har du ikke appen? Last den ned gratis',
-          afterInstall: 'Når appen er installert: kom tilbake hit og trykk på den grønne knappen.'
+          afterInstall: 'Når appen er installert: kom tilbake hit og trykk på den grønne knappen.',
+          tripLabel: 'Golftur',
+          tripStatus: function (scoring, rounds, finished) { return (scoring === 'n' ? 'Netto slag' : 'Stableford-poeng') + ' · ' + (finished ? 'ferdig' : rounds + (rounds === 1 ? ' runde' : ' runder')); },
+          tripPlayer: 'Spiller',
+          tripRound: 'R',
+          tripTotal: function (scoring) { return scoring === 'n' ? 'Netto' : 'Poeng'; },
+          tripGet: 'Vil dere føre neste tur? Last ned GolfAmigos gratis'
         },
         sv: {
           tagline: 'Gratis scorekort för golf',
@@ -171,7 +192,13 @@
           courseBody: function (city, holes) { return (city ? city + ' · ' : '') + holes + ' hål med par, index och slope, redo att spela.'; },
           openCourse: 'Lägg till banan i appen',
           haveApp: 'Har du inte appen? Ladda ner den gratis',
-          afterInstall: 'När appen är installerad: kom tillbaka hit och tryck på den gröna knappen.'
+          afterInstall: 'När appen är installerad: kom tillbaka hit och tryck på den gröna knappen.',
+          tripLabel: 'Golfresa',
+          tripStatus: function (scoring, rounds, finished) { return (scoring === 'n' ? 'Nettoslag' : 'Poängbogey') + ' · ' + (finished ? 'klar' : rounds + (rounds === 1 ? ' runda' : ' rundor')); },
+          tripPlayer: 'Spelare',
+          tripRound: 'R',
+          tripTotal: function (scoring) { return scoring === 'n' ? 'Netto' : 'Poäng'; },
+          tripGet: 'Vill ni föra nästa resa? Ladda ner GolfAmigos gratis'
         },
         da: {
           tagline: 'Gratis scorekort til golf',
@@ -191,7 +218,13 @@
           courseBody: function (city, holes) { return (city ? city + ' · ' : '') + holes + ' huller med par, index og slope, klar til at spille.'; },
           openCourse: 'Tilføj banen i appen',
           haveApp: 'Har du ikke appen? Hent den gratis',
-          afterInstall: 'Når appen er installeret: kom tilbage hertil og tryk på den grønne knap.'
+          afterInstall: 'Når appen er installeret: kom tilbage hertil og tryk på den grønne knap.',
+          tripLabel: 'Golftur',
+          tripStatus: function (scoring, rounds, finished) { return (scoring === 'n' ? 'Nettoslag' : 'Stableford-point') + ' · ' + (finished ? 'færdig' : rounds + (rounds === 1 ? ' runde' : ' runder')); },
+          tripPlayer: 'Spiller',
+          tripRound: 'R',
+          tripTotal: function (scoring) { return scoring === 'n' ? 'Netto' : 'Point'; },
+          tripGet: 'Vil I føre næste tur? Hent GolfAmigos gratis'
         },
         en: {
           tagline: 'Free golf scorecard',
@@ -211,7 +244,13 @@
           courseBody: function (city, holes) { return (city ? city + ' · ' : '') + holes + ' holes with par, stroke index and slope, ready to play.'; },
           openCourse: 'Add the course in the app',
           haveApp: "Don't have the app? Get it for free",
-          afterInstall: 'Once the app is installed, come back here and tap the green button.'
+          afterInstall: 'Once the app is installed, come back here and tap the green button.',
+          tripLabel: 'Golf trip',
+          tripStatus: function (scoring, rounds, finished) { return (scoring === 'n' ? 'Net strokes' : 'Stableford points') + ' · ' + (finished ? 'finished' : rounds + (rounds === 1 ? ' round' : ' rounds')); },
+          tripPlayer: 'Player',
+          tripRound: 'R',
+          tripTotal: function (scoring) { return scoring === 'n' ? 'Net' : 'Points'; },
+          tripGet: 'Scoring the next trip? Get GolfAmigos for free'
         }
       };
 
@@ -250,12 +289,85 @@
         } catch (e) { return iso; }
       }
 
+      // A golf trip's table: shown here in full, for friends with or without the app.
+      function showTrip(trip) {
+        var scoring = trip.s === 'n' ? 'n' : 's';
+        function value(v) {
+          if (typeof v !== 'number') return '–';
+          if (scoring === 's') return String(v);
+          return v === 0 ? 'E' : v > 0 ? '+' + v : String(v);
+        }
+        function points(p) {
+          var whole = Math.floor(p);
+          if (p - whole < 0.5) return String(whole);
+          return whole ? whole + '½' : '½';
+        }
+        function el(tag, cls, content) {
+          var e = document.createElement(tag);
+          if (cls) e.className = cls;
+          if (content != null) e.textContent = content;
+          return e;
+        }
+        var COLORS = ['#3E7CB1', '#C0623B'];
+        var rounds = Math.max(1, Math.min(10, Number(trip.r) || 1));
+        var rows = (Array.isArray(trip.p) ? trip.p : []).filter(function (row) { return Array.isArray(row) && row.length >= 6 && Number(row[3]) > 0; }).slice(0, 24);
+
+        document.getElementById('hero').hidden = false;
+        document.getElementById('open').hidden = true;
+        text('hero-label', t.tripLabel);
+        text('hero-title', String(trip.n || '').slice(0, 60));
+        var date = formatDate(trip.d);
+        text('hero-body', t.tripStatus(scoring, rounds, trip.f === 1) + (date ? ' · ' + date : ''));
+        text('get-title', t.tripGet);
+
+        if (Array.isArray(trip.t) && trip.t.length === 2) {
+          var box = document.getElementById('trip-teams');
+          trip.t.forEach(function (team, i) {
+            var side = el('div');
+            var name = el('div', 'name');
+            var dot = el('span', 'dot');
+            dot.style.background = COLORS[i];
+            name.appendChild(dot);
+            name.appendChild(document.createTextNode(String(team[0] || '').slice(0, 30)));
+            side.appendChild(name);
+            side.appendChild(el('div', 'pts', points(Number(team[1]) || 0)));
+            box.appendChild(side);
+          });
+          box.hidden = false;
+        }
+
+        var table = document.getElementById('trip-table');
+        var showRounds = rounds <= 4;
+        var head = el('tr');
+        head.appendChild(el('th', null, '#'));
+        head.appendChild(el('th', null, t.tripPlayer));
+        if (showRounds) for (var i = 0; i < rounds; i++) head.appendChild(el('th', null, t.tripRound + (i + 1)));
+        head.appendChild(el('th', null, t.tripTotal(scoring)));
+        table.appendChild(head);
+        rows.forEach(function (row, k) {
+          var tr = el('tr', k === 0 ? 'lead' : null);
+          tr.appendChild(el('td', 'pos', String(Number(row[0]) || k + 1)));
+          var who = el('td', 'who');
+          if (row[4] === 0 || row[4] === 1) {
+            var dot = el('span', 'dot');
+            dot.style.cssText = 'display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;background:' + COLORS[row[4]];
+            who.appendChild(dot);
+          }
+          who.appendChild(document.createTextNode(String(row[1] || '').slice(0, 40)));
+          tr.appendChild(who);
+          if (showRounds) for (var r = 0; r < rounds; r++) tr.appendChild(el('td', null, value(Array.isArray(row[5]) ? row[5][r] : null)));
+          tr.appendChild(el('td', 'total', value(Number(row[2]))));
+          table.appendChild(tr);
+        });
+        table.hidden = rows.length === 0;
+      }
+
       var hash = location.hash.slice(1);
       var eq = hash.indexOf('=');
       var kind = eq > 0 ? hash.slice(0, eq) : '';
       var data = null;
       var json = '';
-      if (kind === 'challenge' || kind === 'course') {
+      if (kind === 'challenge' || kind === 'course' || kind === 'trip') {
         try {
           json = fromBase64Url(hash.slice(eq + 1));
           data = JSON.parse(json);
@@ -266,6 +378,11 @@
         // A plain download link: send phones straight to their store.
         if (!hash && isIOS) location.replace(document.getElementById('ios').href);
         else if (!hash && isAndroid) location.replace(document.getElementById('android').href);
+        return;
+      }
+
+      if (kind === 'trip') {
+        showTrip(data);
         return;
       }
 

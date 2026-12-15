@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GolfAmigos – gratis scorekort for golf</title>
+  <meta name="description" content="Gratis scorekort for golf med venner: Stableford, matchspill og handicap. Free golf scorecard for friends: Stableford, match play and handicap.">
+  <meta property="og:title" content="GolfAmigos – gratis scorekort for golf">
+  <meta property="og:description" content="Hele gjengen på én telefon. Stableford, matchspill og handicap – gratis, uten abonnement.">
+  <meta property="og:image" content="https://martinsenx3.github.io/golfamigos/icon.png">
+  <meta property="og:type" content="website">
+  <meta name="apple-itunes-app" content="app-id=6832506837">
+  <link rel="icon" type="image/png" href="../icon.png">
+  <style>
+    :root {
+      --bg: #F3F6F4;
+      --surface: #FFFFFF;
+      --border: #DFE7E2;
+      --text: #13201A;
+      --muted: #55665D;
+      --accent: #157347;
+      --hero: #0E3B2E;
+      --hero-text: #FFFFFF;
+      --hero-muted: rgba(255, 255, 255, 0.7);
+      --lime: #7ED957;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0D1310;
+        --surface: #161F1A;
+        --border: #27342D;
+        --text: #E7EFEA;
+        --muted: #A3B3AA;
+        --accent: #4ADE80;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    main { max-width: 480px; margin: 0 auto; padding: 28px 16px 48px; }
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    header img { width: 56px; height: 56px; border-radius: 13px; }
+    header strong { display: block; font-size: 19px; }
+    header span { color: var(--muted); font-size: 15px; }
+    .hero {
+      background: var(--hero);
+      color: var(--hero-text);
+      border-radius: 20px;
+      padding: 22px 22px 24px;
+      margin-bottom: 16px;
+    }
+    .hero .label { color: var(--lime); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .hero h1 { font-size: 24px; line-height: 1.25; margin: 8px 0 6px; }
+    .hero p { color: var(--hero-muted); margin: 0; }
+    .score { font-size: 64px; font-weight: 800; line-height: 1; margin: 14px 0 4px; }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-top: 10px;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn-open { background: var(--lime); color: #0B2A20; margin-top: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 18px 20px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 18px; margin: 0 0 4px; }
+    .card p { color: var(--muted); margin: 0; font-size: 15px; }
+    .btn-store { background: var(--accent); color: #FFFFFF; }
+    @media (prefers-color-scheme: dark) { .btn-store { color: #0B2A20; } }
+    .btn-alt { background: transparent; color: var(--accent); border: 1.5px solid var(--border); }
+    ul { margin: 12px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+    li { margin: 4px 0; }
+    .hint { color: var(--muted); font-size: 14px; margin-top: 12px; }
+    footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 28px; }
+    footer a { color: var(--accent); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../icon.png" alt="">
+      <div>
+        <strong>GolfAmigos</strong>
+        <span data-t="tagline">Gratis scorekort for golf</span>
+      </div>
+    </header>
+
+    <section class="hero" id="hero" hidden>
+      <div class="label" id="hero-label"></div>
+      <h1 id="hero-title"></h1>
+      <div class="score" id="hero-score" hidden></div>
+      <p id="hero-body"></p>
+      <a class="btn btn-open" id="open" href="#"></a>
+    </section>
+
+    <section class="card">
+      <h2 id="get-title" data-t="getTitle">Last ned GolfAmigos gratis</h2>
+      <p data-t="getBody">Hele gjengen på én telefon. Ingen konto og ingen abonnement.</p>
+      <ul>
+        <li data-t="f1">Ett trykk per hull, også uten nett</li>
+        <li data-t="f2">Stableford, matchspill, skins og scramble</li>
+        <li data-t="f3">Handicap og slag per hull regnes ut for deg</li>
+      </ul>
+      <a class="btn btn-store" id="ios" href="https://apps.apple.com/app/id6832506837">App Store</a>
+      <a class="btn btn-store" id="android" href="https://play.google.com/store/apps/details?id=no.mjmm.golfbuddy">Google Play</a>
+      <p class="hint" id="after-install" hidden></p>
+    </section>
+
+    <footer>
+      MJMM Invest AS · <a href="../" data-t="privacy">Personvern</a> · <a href="../support.html" data-t="help">Hjelp</a>
+    </footer>
+  </main>
+
+  <script>
+    // A new link opened in the same tab only changes the part after #; start over.
+    window.addEventListener('hashchange', function () { location.reload(); });
+
+    (function () {
+      var STRINGS = {
+        nb: {
+          tagline: 'Gratis scorekort for golf',
+          getTitle: 'Last ned GolfAmigos gratis',
+          getBody: 'Hele gjengen på én telefon. Ingen konto og ingen abonnement.',
+          f1: 'Ett trykk per hull, også uten nett',
+          f2: 'Stableford, matchspill, skins og scramble',
+          f3: 'Handicap og slag per hull regnes ut for deg',
+          privacy: 'Personvern',
+          help: 'Hjelp',
+          challengeLabel: 'Utfordring',
+          challengeTitle: function (from) { return from + ' utfordrer deg'; },
+          challengeBody: function (course, holes, date) { return 'slag på ' + course + ' (' + holes + ' hull' + (date ? ', ' + date : '') + '). Klarer du å slå det? Spill mot runden hull for hull.'; },
+          openChallenge: 'Åpne utfordringen i appen',
+          courseLabel: 'Bane',
+          courseTitle: function (name) { return 'Legg til ' + name; },
+          courseBody: function (city, holes) { return (city ? city + ' · ' : '') + holes + ' hull med par, indeks og slope, klar til å spille.'; },
+          openCourse: 'Legg til banen i appen',
+          haveApp: 'Har du ikke appen? Last den ned gratis',
+          afterInstall: 'Når appen er installert: kom tilbake hit og trykk på den grønne knappen.'
+        },
+        sv: {
+          tagline: 'Gratis scorekort för golf',
+          getTitle: 'Ladda ner GolfAmigos gratis',
+          getBody: 'Hela gänget på en telefon. Inget konto och ingen prenumeration.',
+          f1: 'Ett tryck per hål, även utan nät',
+          f2: 'Poängbogey, matchspel, skins och scramble',
+          f3: 'Handicap och slag per hål räknas ut åt dig',
+          privacy: 'Integritet',
+          help: 'Hjälp',
+          challengeLabel: 'Utmaning',
+          challengeTitle: function (from) { return from + ' utmanar dig'; },
+          challengeBody: function (course, holes, date) { return 'slag på ' + course + ' (' + holes + ' hål' + (date ? ', ' + date : '') + '). Klarar du att slå det? Spela mot rundan hål för hål.'; },
+          openChallenge: 'Öppna utmaningen i appen',
+          courseLabel: 'Bana',
+          courseTitle: function (name) { return 'Lägg till ' + name; },
+          courseBody: function (city, holes) { return (city ? city + ' · ' : '') + holes + ' hål med par, index och slope, redo att spela.'; },
+          openCourse: 'Lägg till banan i appen',
+          haveApp: 'Har du inte appen? Ladda ner den gratis',
+          afterInstall: 'När appen är installerad: kom tillbaka hit och tryck på den gröna knappen.'
+        },
+        da: {
+          tagline: 'Gratis scorekort til golf',
+          getTitle: 'Hent GolfAmigos gratis',
+          getBody: 'Hele flokken på én telefon. Ingen konto og intet abonnement.',
+          f1: 'Ét tryk pr. hul, også uden net',
+          f2: 'Stableford, hulspil, skins og scramble',
+          f3: 'Handicap og slag pr. hul regnes ud for dig',
+          privacy: 'Privatliv',
+          help: 'Hjælp',
+          challengeLabel: 'Udfordring',
+          challengeTitle: function (from) { return from + ' udfordrer dig'; },
+          challengeBody: function (course, holes, date) { return 'slag på ' + course + ' (' + holes + ' huller' + (date ? ', ' + date : '') + '). Kan du slå det? Spil mod runden hul for hul.'; },
+          openChallenge: 'Åbn udfordringen i appen',
+          courseLabel: 'Bane',
+          courseTitle: function (name) { return 'Tilføj ' + name; },
+          courseBody: function (city, holes) { return (city ? city + ' · ' : '') + holes + ' huller med par, index og slope, klar til at spille.'; },
+          openCourse: 'Tilføj banen i appen',
+          haveApp: 'Har du ikke appen? Hent den gratis',
+          afterInstall: 'Når appen er installeret: kom tilbage hertil og tryk på den grønne knap.'
+        },
+        en: {
+          tagline: 'Free golf scorecard',
+          getTitle: 'Get GolfAmigos for free',
+          getBody: 'The whole group on one phone. No account and no subscription.',
+          f1: 'One tap per hole, even offline',
+          f2: 'Stableford, match play, skins and scramble',
+          f3: 'Handicap and strokes per hole worked out for you',
+          privacy: 'Privacy',
+          help: 'Help',
+          challengeLabel: 'Challenge',
+          challengeTitle: function (from) { return from + ' challenges you'; },
+          challengeBody: function (course, holes, date) { return 'strokes at ' + course + ' (' + holes + ' holes' + (date ? ', ' + date : '') + '). Think you can beat it? Play against the round hole by hole.'; },
+          openChallenge: 'Open the challenge in the app',
+          courseLabel: 'Course',
+          courseTitle: function (name) { return 'Add ' + name; },
+          courseBody: function (city, holes) { return (city ? city + ' · ' : '') + holes + ' holes with par, stroke index and slope, ready to play.'; },
+          openCourse: 'Add the course in the app',
+          haveApp: "Don't have the app? Get it for free",
+          afterInstall: 'Once the app is installed, come back here and tap the green button.'
+        }
+      };
+
+      var nav = (navigator.language || 'en').toLowerCase();
+      var lang = /^(nb|no|nn)/.test(nav) ? 'nb' : /^sv/.test(nav) ? 'sv' : /^da/.test(nav) ? 'da' : 'en';
+      var t = STRINGS[lang];
+      document.documentElement.lang = lang;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) {
+        var value = t[el.getAttribute('data-t')];
+        if (typeof value === 'string') el.textContent = value;
+      });
+      var titles = { nb: 'GolfAmigos – gratis scorekort for golf', sv: 'GolfAmigos – gratis scorekort för golf', da: 'GolfAmigos – gratis scorekort til golf', en: 'GolfAmigos – free golf scorecard' };
+      document.title = titles[lang];
+
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/.test(ua);
+      if (isIOS) document.getElementById('android').hidden = true;
+      if (isAndroid) document.getElementById('ios').hidden = true;
+
+      function fromBase64Url(code) {
+        var b64 = code.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        var binary = atob(b64);
+        var bytes = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function text(id, value) { document.getElementById(id).textContent = value; }
+
+      function formatDate(iso) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return '';
+        try {
+          return new Date(iso + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'short', year: 'numeric' });
+        } catch (e) { return iso; }
+      }
+
+      var hash = location.hash.slice(1);
+      var eq = hash.indexOf('=');
+      var kind = eq > 0 ? hash.slice(0, eq) : '';
+      var data = null;
+      var json = '';
+      if (kind === 'challenge' || kind === 'course') {
+        try {
+          json = fromBase64Url(hash.slice(eq + 1));
+          data = JSON.parse(json);
+        } catch (e) { data = null; }
+      }
+
+      if (!data) {
+        // A plain download link: send phones straight to their store.
+        if (!hash && isIOS) location.replace(document.getElementById('ios').href);
+        else if (!hash && isAndroid) location.replace(document.getElementById('android').href);
+        return;
+      }
+
+      var path = kind === 'challenge' ? '/challenge' : '/course/import';
+      var open = document.getElementById('open');
+      open.href = 'golfamigos://' + path + '?c=' + encodeURIComponent(json);
+      document.getElementById('hero').hidden = false;
+      text('get-title', t.haveApp);
+      var hint = document.getElementById('after-install');
+      hint.textContent = t.afterInstall;
+      hint.hidden = false;
+
+      if (kind === 'challenge') {
+        var holes = Array.isArray(data.h) ? data.h : [];
+        var gross = holes.reduce(function (sum, row) { return sum + (Array.isArray(row) ? Number(row[4]) || 0 : 0); }, 0);
+        text('hero-label', t.challengeLabel);
+        text('hero-title', t.challengeTitle(String(data.from || 'GolfAmigos').slice(0, 40)));
+        var score = document.getElementById('hero-score');
+        score.textContent = String(gross);
+        score.hidden = false;
+        text('hero-body', t.challengeBody(String(data.course || '').slice(0, 80), holes.length, formatDate(data.date)));
+        text('open', t.openChallenge);
+      } else {
+        text('hero-label', t.courseLabel);
+        text('hero-title', t.courseTitle(String(data.n || '').slice(0, 80)));
+        text('hero-body', t.courseBody(String(data.c || '').slice(0, 60), Array.isArray(data.h) ? data.h.length : 18));
+        text('open', t.openCourse);
+      }
+    })();
+  </script>
+</body>
+</html>

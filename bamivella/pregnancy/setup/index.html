@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Shared due date – Bamivella</title>
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <!-- Opened when a shared due-date link (<web>/pregnancy/setup#due=YYYY-MM-DD&name=…)
+       is tapped on a device without the app. With the app installed and the
+       associated domain set up, iOS opens the app instead. The date is read
+       from the #fragment in the browser only and never reaches the server. -->
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="../../"><img src="../../assets/mark.svg" alt="">bamivella</a>
+  </header>
+  <main class="wrap narrow doc">
+    <section lang="en" data-lang="en">
+      <p class="eyebrow">Shared due date</p>
+      <h1>Follow the pregnancy week by week</h1>
+      <p class="lead" data-ok hidden>The due date shared with you is <strong data-due></strong><span data-name-wrap hidden> for <strong data-name></strong></span>.</p>
+      <p class="lead" data-bad hidden>This link has no valid due date. Ask for the link again.</p>
+      <p>Install Bamivella and open this link again, or choose “We are expecting” and enter the date. The date stays on your phone and is never sent to this website or our server.</p>
+      <p><a href="../../">About Bamivella</a> · <a href="../../privacy/">Privacy</a></p>
+    </section>
+    <section lang="nb" data-lang="nb" hidden>
+      <p class="eyebrow">Delt termin</p>
+      <h1>Følg svangerskapet uke for uke</h1>
+      <p class="lead" data-ok hidden>Terminen som er delt med deg, er <strong data-due></strong><span data-name-wrap hidden> for <strong data-name></strong></span>.</p>
+      <p class="lead" data-bad hidden>Lenken har ingen gyldig termin. Be om lenken på nytt.</p>
+      <p>Installer Bamivella og åpne lenken igjen, eller velg «Vi venter barn» og skriv inn datoen. Datoen blir på telefonen og sendes aldri til dette nettstedet eller serveren vår.</p>
+      <p><a href="../../no/">Om Bamivella</a> · <a href="../../no/personvern/">Personvern</a></p>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var lang = /^(nb|nn|no)\b/i.test(navigator.language || '') ? 'nb' : 'en';
+      document.querySelectorAll('[data-lang]').forEach(function (s) { s.hidden = s.getAttribute('data-lang') !== lang; });
+      document.documentElement.lang = lang;
+      // Same format as pregnancyShareFragment in packages/core/src/pregnancy.ts.
+      var q = {};
+      location.hash.slice(1).split('&').forEach(function (part) {
+        var i = part.indexOf('=');
+        if (i <= 0) return;
+        try { q[decodeURIComponent(part.slice(0, i))] = decodeURIComponent(part.slice(i + 1).replace(/\+/g, ' ')); } catch (e) {}
+      });
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(q.due || '');
+      var date = m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+      var ok = !!date && date.getMonth() === +m[2] - 1;
+      var name = (q.name || '').trim().slice(0, 40);
+      document.querySelectorAll('[data-ok]').forEach(function (el) { el.hidden = !ok; });
+      document.querySelectorAll('[data-bad]').forEach(function (el) { el.hidden = ok; });
+      if (!ok) return;
+      var text = date.toLocaleDateString(lang === 'nb' ? 'nb-NO' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.querySelectorAll('[data-due]').forEach(function (el) { el.textContent = text; });
+      document.querySelectorAll('[data-name]').forEach(function (el) { el.textContent = name; });
+      document.querySelectorAll('[data-name-wrap]').forEach(function (el) { el.hidden = !name; });
+    })();
+  </script>
+</body>
+</html>

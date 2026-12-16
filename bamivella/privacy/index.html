@@ -148,15 +148,14 @@
       <table>
         <thead><tr><th>Provider</th><th>What they do</th><th>Where the data is</th></tr></thead>
         <tbody>
-          <tr><td>Render Services, Inc. (USA)</td><td>Runs the sync server</td><td>Frankfurt, Germany (EU)</td></tr>
-          <tr><td>Turso (ChiselStrike Inc., part of Supabase, USA)</td><td>Database for the sync server</td><td>Frankfurt, Germany (EU), on Amazon Web Services</td></tr>
+          <tr><td>Render Services, Inc. (USA)</td><td>Runs the sync server and stores its database</td><td>Frankfurt, Germany (EU)</td></tr>
           <tr><td>Google (Google Workspace)</td><td>Our email</td><td>Google's data centres, including in the United States</td></tr>
           <tr><td>GitHub, Inc. (USA)</td><td>Hosts this website (GitHub Pages)</td><td>United States</td></tr>
         </tbody>
       </table>
     </div>
     <p>Google (AdMob), and Apple and Google as app stores, are not our processors: they are independent controllers for the ads and for purchases (sections 5 and 16). GitHub keeps the IP addresses of visitors to this website for its own security purposes under its own privacy statement (section 18).</p>
-    <p>The sync data is stored in the EU (Frankfurt, Germany). Render and Turso (part of Supabase) are US companies, so their staff, their subprocessors (such as Amazon Web Services and Cloudflare) or authorities in the United States could in principle gain access to the data they host. Family content is end-to-end encrypted, so it is unreadable to them as well; what they could see is the metadata in section 4. Where such access counts as a transfer outside the EEA, the UK or Switzerland, Render relies on its certification under the EU-U.S. Data Privacy Framework, the UK Extension and the Swiss-U.S. Data Privacy Framework, and Turso on the European Commission's standard contractual clauses in its data processing agreement. Google (our email) and GitHub (this website) transfer data to the United States under the same Data Privacy Framework certifications. You can ask us for a copy of the relevant safeguards.</p>
+    <p>The sync data is stored in the EU (Frankfurt, Germany). Render is a US company, so its staff, its subprocessors (such as Amazon Web Services and Cloudflare) or authorities in the United States could in principle gain access to the data they host. Family content is end-to-end encrypted, so it is unreadable to them as well; what they could see is the metadata in section 4. Where such access counts as a transfer outside the EEA, the UK or Switzerland, Render relies on its certification under the EU-U.S. Data Privacy Framework, the UK Extension and the Swiss-U.S. Data Privacy Framework, with the European Commission's standard contractual clauses in its data processing agreement as a fallback. Google (our email) and GitHub (this website) transfer data to the United States under the same Data Privacy Framework certifications. You can ask us for a copy of the relevant safeguards.</p>
     <p>If you use Bamivella from outside Europe, the data you share is transferred to the EU (Germany), which the European Commission and many other countries recognise as having strong data protection.</p>
 
     <h2 id="retention">9. How long data is kept</h2>
@@ -173,7 +172,7 @@
           <tr><td>IP addresses</td><td>In memory only, for at most one hour. Render's server logs: 7 days.</td></tr>
           <tr><td>Ad data</td><td>We hold none. Google keeps what it receives with ad requests according to its own policies (section 5).</td></tr>
           <tr><td>The Pro record</td><td>In the family log on your devices, and as ciphertext on our server like the rest of the shared family (above). The subscription itself is kept by Apple or Google.</td></tr>
-          <tr><td>Backups</td><td>The database provider keeps backups so the database can be restored to an earlier point in time. Deleted data can remain in these backups until they expire, after at most 10 days.</td></tr>
+          <tr><td>Backups</td><td>Our hosting provider Render takes a daily snapshot of the server's disk, and the server makes a nightly copy of its database on the same disk, so the database can be restored. Both are kept for 7 days. Deleted data can remain in these copies until they expire, after at most 8 days.</td></tr>
           <tr><td>Emails to us</td><td>12 months after our last reply, unless we need them longer to establish or defend a legal claim.</td></tr>
           <tr><td>Website visits</td><td>We keep nothing. GitHub keeps visitors' IP addresses for security purposes under its own privacy statement (section 18).</td></tr>
         </tbody>

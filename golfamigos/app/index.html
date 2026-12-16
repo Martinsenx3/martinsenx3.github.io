@@ -374,6 +374,14 @@
         } catch (e) { data = null; }
       }
 
+      // Tag the store links with where the visitor came from, so App Store Connect (Campaigns) and
+      // Play Console (UTM campaigns) count installs from shared trips, challenges, courses and plain links.
+      // Only the link type is sent, never the data after '#'.
+      var campaign = data ? kind : 'link';
+      document.getElementById('ios').href = 'https://apps.apple.com/app/apple-store/id6832506837?pt=128299197&ct=share-' + campaign + '&mt=8';
+      document.getElementById('android').href = 'https://play.google.com/store/apps/details?id=no.mjmm.golfbuddy&referrer=' +
+        encodeURIComponent('utm_source=golfamigos&utm_medium=share&utm_campaign=' + campaign);
+
       if (!data) {
         // A plain download link: send phones straight to their store.
         if (!hash && isIOS) location.replace(document.getElementById('ios').href);

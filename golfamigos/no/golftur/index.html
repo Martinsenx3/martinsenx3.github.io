@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resultatliste for golftur: poeng over flere runder og baner | GolfAmigos</title>
+  <meta name="description" content="Slik lager du resultatliste for golfturen, golfreisen eller klubbmesterskapet over flere runder og baner – Stableford eller netto, med lag om dere vil – og slik gjør GolfAmigos det.">
+  <link rel="canonical" href="https://martinsenx3.github.io/golfamigos/no/golftur/">
+  <link rel="alternate" hreflang="en" href="https://martinsenx3.github.io/golfamigos/en/golf-trip/">
+  <link rel="alternate" hreflang="nb" href="https://martinsenx3.github.io/golfamigos/no/golftur/">
+  <link rel="alternate" hreflang="sv" href="https://martinsenx3.github.io/golfamigos/sv/golfresa/">
+  <link rel="alternate" hreflang="da" href="https://martinsenx3.github.io/golfamigos/da/golftur/">
+  <link rel="alternate" hreflang="de" href="https://martinsenx3.github.io/golfamigos/de/golfreise/">
+  <link rel="alternate" hreflang="x-default" href="https://martinsenx3.github.io/golfamigos/en/golf-trip/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GolfAmigos">
+  <meta property="og:title" content="Resultatliste for golftur: poeng over flere runder og baner | GolfAmigos">
+  <meta property="og:description" content="Slik lager du resultatliste for golfturen, golfreisen eller klubbmesterskapet over flere runder og baner – Stableford eller netto, med lag om dere vil – og slik gjør GolfAmigos det.">
+  <meta property="og:url" content="https://martinsenx3.github.io/golfamigos/no/golftur/">
+  <meta property="og:image" content="https://martinsenx3.github.io/golfamigos/icon.png">
+  <meta property="og:image:width" content="192">
+  <meta property="og:image:height" content="192">
+  <meta property="og:locale" content="nb_NO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta name="twitter:card" content="summary">
+  <meta name="apple-itunes-app" content="app-id=6832506837">
+  <meta name="theme-color" content="#0E3B2E">
+  <link rel="icon" type="image/png" href="/golfamigos/icon.png">
+  <link rel="apple-touch-icon" href="/golfamigos/icon.png">
+  <style>
+:root {
+      --bg: #F3F6F4;
+      --surface: #FFFFFF;
+      --border: #DFE7E2;
+      --text: #13201A;
+      --muted: #55665D;
+      --accent: #157347;
+      --hero: #0E3B2E;
+      --hero-text: #FFFFFF;
+      --hero-muted: rgba(255, 255, 255, 0.78);
+      --lime: #7ED957;
+      --field: #FFFFFF;
+      --warn: #9A5B00;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0D1310;
+        --surface: #161F1A;
+        --border: #27342D;
+        --text: #E7EFEA;
+        --muted: #A3B3AA;
+        --accent: #4ADE80;
+        --field: #0D1310;
+        --warn: #F2B65A;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 24px 16px 56px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); }
+    .brand img { width: 48px; height: 48px; border-radius: 11px; }
+    .brand span { color: var(--muted); font-size: 14px; line-height: 1.35; }
+    .brand strong { display: block; color: var(--text); font-size: 18px; }
+    nav.lang { font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+    nav.lang a { color: var(--muted); text-decoration: none; }
+    nav.lang a[aria-current] { color: var(--text); font-weight: 700; }
+    nav.site { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 18px; font-size: 15px; }
+    nav.site a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    nav.site a[aria-current] { color: var(--text); }
+    .hero { background: var(--hero); color: var(--hero-text); border-radius: 20px; padding: 24px 22px; margin-bottom: 16px; }
+    .hero h1 { font-size: 28px; line-height: 1.2; margin: 0 0 10px; }
+    .hero p { color: var(--hero-muted); margin: 0 0 8px; }
+    .hero p a { color: var(--lime); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px 8px; margin-bottom: 16px; }
+    h2 { font-size: 21px; line-height: 1.3; margin: 0 0 8px; }
+    h3 { font-size: 17px; line-height: 1.35; margin: 18px 0 4px; }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 12px; padding-left: 22px; }
+    li { margin: 4px 0; }
+    a { color: var(--accent); }
+    .muted { color: var(--muted); }
+    .small { font-size: 14px; }
+    .meta { color: var(--muted); font-size: 15px; margin-top: -4px; }
+    .play { border-left: 3px solid var(--lime); padding: 2px 0 2px 12px; font-size: 16px; }
+    .points { font-weight: 600; }
+    .more { font-weight: 600; }
+    .stores { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 12px; }
+    .btn {
+      display: inline-flex; flex-direction: column; justify-content: center; align-items: center;
+      flex: 1 1 200px; min-height: 52px; text-align: center; text-decoration: none;
+      font: inherit; font-weight: 700; font-size: 16px; line-height: 1.25;
+      border-radius: 14px; padding: 10px 16px; border: 0; cursor: pointer;
+    }
+    .btn small { display: block; font-weight: 500; font-size: 12px; opacity: 0.85; }
+    .btn-primary { background: var(--lime); color: #0B2A20; }
+    .btn-store { background: var(--accent); color: #FFFFFF; }
+    @media (prefers-color-scheme: dark) { .btn-store { color: #0B2A20; } }
+    .btn-alt { background: transparent; color: var(--accent); border: 1.5px solid var(--border); }
+    .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .links a { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; text-decoration: none; color: var(--text); }
+    .links a strong { display: block; color: var(--accent); font-size: 17px; margin-bottom: 2px; }
+    .links a span { color: var(--muted); font-size: 15px; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 0 14px; }
+    th, td { padding: 6px 6px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    thead th { font-size: 13px; color: var(--muted); font-weight: 700; }
+    td.num, th.num { text-align: right; }
+    .tablewrap { overflow-x: auto; }
+    ol.steps li { margin: 8px 0; }
+    .calc .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 10px; align-items: end; }
+    .calc label { display: block; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .calc input[type=text] {
+      display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 17px; padding: 9px 10px;
+      color: var(--text); background: var(--field); border: 1px solid var(--border); border-radius: 10px;
+    }
+    .calc input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+    .calc input[aria-invalid=true] { border-color: var(--warn); }
+    .seg { border: 0; margin: 0; padding: 0; min-width: 0; }
+    .seg legend { font-size: 14px; font-weight: 600; color: var(--muted); padding: 0; }
+    .seg label { display: inline-flex; align-items: center; gap: 6px; margin: 10px 18px 0 0; font-size: 17px; color: var(--text); font-weight: 600; }
+    .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 10px; }
+    .result { background: var(--hero); color: var(--hero-text); border-radius: 14px; padding: 12px 6px; text-align: center; }
+    .result b { display: block; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .result span { display: block; font-size: 13px; color: var(--hero-muted); line-height: 1.3; margin-top: 4px; }
+    .formula { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .warn { color: var(--warn); font-size: 15px; font-weight: 600; }
+    .warn:empty, .formula:empty { display: none; }
+    table.holes th, table.holes td { text-align: center; padding: 4px 2px; vertical-align: middle; }
+    table.holes thead th { font-size: 12px; }
+    table.holes input[type=text] { width: 2.9em; margin: 0 auto; text-align: center; padding: 6px 2px; font-size: 16px; }
+    table.holes td.out { font-weight: 700; }
+    table.holes tfoot td, table.holes tfoot th { font-weight: 800; border-bottom: 0; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 16px; }
+    .buttons .btn { flex: 1 1 160px; }
+    footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 28px; }
+    footer p { margin: 0 0 6px; }
+    @media (max-width: 480px) {
+      main { padding: 18px 12px 48px; }
+      .hero { padding: 20px 18px; }
+      .hero h1 { font-size: 24px; }
+      .card { padding: 16px 14px 6px; }
+      .result b { font-size: 26px; }
+    }
+  </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "HowTo",
+   "name": "Slik setter du opp en golftur i GolfAmigos",
+   "inLanguage": "nb",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Lag en golftur.",
+     "text": "Gi den et navn, velg spillerne (opptil 24) og antall runder (opptil 10)."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Velg tellemåte.",
+     "text": "Stableford-poeng eller nettoslag. Slå på to lag hvis dere også vil ha en lagkonkurranse."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Spill rundene.",
+     "text": "Start hver runde fra golfturen. Legg til et nytt scorekort for hver ekstra flight. Har dere allerede spilt en runde? Legg den til i golfturen etterpå."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Følg tabellen.",
+     "text": "Runder som pågår, teller hull for hull, så tabellen endrer seg mens dere spiller."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "Del den.",
+     "text": "Send tabellen som bilde, eller som lenke som åpnes i alle nettlesere – uten app eller konto."
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Kan vi spille ulike baner på samme golftur?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Handicapet til hver spiller regnes ut fra slope og Course Rating for teen på hver bane, så Stableford-poeng og nettoscore blir rettferdige på tvers av baner."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hva om noen står over en runde?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Med Stableford-poeng får de rett og slett ingen poeng for den runden. Med nettoslag havner en spiller med færre runder bak alle med flere runder."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kan vi bruke det til klubbmesterskap?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. En golftur i GolfAmigos er bare flere runder og én tabell, så det fungerer like godt for klubbmesterskap, en sesong i golfgjengen eller en helgeturnering."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Må alle ha appen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nei. Én telefon kan føre score for opptil 8 spillere, og tabellen kan deles som en lenke som åpnes i alle nettlesere."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Spilles det om penger?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nei. GolfAmigos teller alt i poeng. Ingenting betales eller vinnes i appen."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "GolfAmigos",
+     "item": "https://martinsenx3.github.io/golfamigos/no/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Golftur",
+     "item": "https://martinsenx3.github.io/golfamigos/no/golftur/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <a class="brand" href="/golfamigos/no/"><img src="/golfamigos/icon.png" alt="" width="48" height="48"><span><strong>GolfAmigos</strong>Gratis scorekort for golf med venner</span></a>
+      <nav class="lang" aria-label="Språk"><a href="/golfamigos/en/golf-trip/" hreflang="en" lang="en">English</a> <a href="/golfamigos/no/golftur/" hreflang="nb" lang="nb" aria-current="page">Norsk</a> <a href="/golfamigos/sv/golfresa/" hreflang="sv" lang="sv">Svenska</a> <a href="/golfamigos/da/golftur/" hreflang="da" lang="da">Dansk</a> <a href="/golfamigos/de/golfreise/" hreflang="de" lang="de">Deutsch</a></nav>
+    </header>
+    <nav class="site" aria-label="GolfAmigos"><a href="/golfamigos/no/">GolfAmigos</a> <a href="/golfamigos/no/stableford-kalkulator/">Stableford-kalkulator</a> <a href="/golfamigos/no/golfspill/">Golfspill</a> <a href="/golfamigos/no/golftur/" aria-current="page">Golftur</a></nav>
+    <section class="hero">
+      <h1>Resultatliste for golfturen: én tabell for alle rundene</h1>
+      <p>På golftur, golfreise eller i klubbmesterskapet spiller dere flere runder, ofte på ulike baner. Her er hvordan dere får én rettferdig resultatliste – og hvordan GolfAmigos fører den for dere.</p>
+    </section>
+    <section class="card">
+      <h2>Velg tellemåte</h2>
+      <h3>Stableford-poeng – flest poeng vinner</h3>
+      <p>Legg sammen Stableford-poengene (netto) fra hver runde for hver spiller. Det er det enkleste for gjenger med ulike handicap: et katastrofehull koster høyst et par poeng, og du kan plukke opp og gå til neste tee. Fordi handicapet regnes ut fra slope og Course Rating for hver tee, teller runder på en lett og en vanskelig bane like rettferdig.</p>
+      <h3>Nettoslag – lavest vinner</h3>
+      <p>Legg sammen nettoscore mot par fra hver runde. En spiller som har spilt færre runder, havner bak alle som har spilt flere, så det lønner seg aldri å stå over en dårlig dag.</p>
+    </section>
+    <section class="card">
+      <h2>Planlegg rundene</h2>
+      <ul>
+        <li>Bestem hvor mange runder som teller – en helg med to runder eller en uke med seks. Dere kan legge til flere senere.</li>
+        <li>Spill på så mange baner dere vil. Legg inn slope og Course Rating for hver tee, så blir slagene riktige på hver bane.</li>
+        <li>Spiller dere i flere flighter? Legg til ett scorekort per flight i samme runde – alle flightene teller i samme tabell.</li>
+        <li>La bare runder der alle spiller egen ball telle. Scramble og foursomes er moro, men gir ikke en individuell score.</li>
+      </ul>
+      <table>
+        <thead><tr><th>#</th><th>Spiller</th><th class="num">R1</th><th class="num">R2</th><th class="num">R3</th><th class="num">Totalt</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Kari</td><td class="num">36</td><td class="num">34</td><td class="num">38</td><td class="num"><strong>108</strong></td></tr>
+          <tr><td>2</td><td>Ola</td><td class="num">33</td><td class="num">39</td><td class="num">31</td><td class="num"><strong>103</strong></td></tr>
+          <tr><td>3</td><td>Ingrid</td><td class="num">35</td><td class="num">30</td><td class="num">35</td><td class="num"><strong>100</strong></td></tr>
+          <tr><td>4</td><td>Lars</td><td class="num">29</td><td class="num">34</td><td class="num">33</td><td class="num"><strong>96</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="muted small">Eksempel: en golftur med tre runder på Stableford-poeng.</p>
+    </section>
+    <section class="card">
+      <h2>Del gjengen i to lag (valgfritt)</h2>
+      <p>Del gjengen i to lag og spill om en pokal i tillegg til den individuelle tabellen. I hver flight møter hver spiller hver spiller fra det andre laget: når begge har fullført runden, vinner den beste scoren 1 poeng til laget sitt, og likt gir ½ til hver. Lagpoengene legges sammen for hele turen.</p>
+      <p>Bland flightene så spillere fra begge lag spiller sammen – da er det mange dueller å spille om i hver runde.</p>
+    </section>
+    <section class="card" id="how"><h2>Slik setter du opp en golftur i GolfAmigos</h2><ol class="steps"><li><strong>Lag en golftur.</strong> Gi den et navn, velg spillerne (opptil 24) og antall runder (opptil 10).</li><li><strong>Velg tellemåte.</strong> Stableford-poeng eller nettoslag. Slå på to lag hvis dere også vil ha en lagkonkurranse.</li><li><strong>Spill rundene.</strong> Start hver runde fra golfturen. Legg til et nytt scorekort for hver ekstra flight. Har dere allerede spilt en runde? Legg den til i golfturen etterpå.</li><li><strong>Følg tabellen.</strong> Runder som pågår, teller hull for hull, så tabellen endrer seg mens dere spiller.</li><li><strong>Del den.</strong> Send tabellen som bilde, eller som lenke som åpnes i alle nettlesere – uten app eller konto.</li></ol></section>
+<section class="card cta"><h2>Før neste golftur i GolfAmigos</h2><p>Én tabell for hele turen, regnet ut for dere etter hvert hull. Gratis for iPhone og Android, uten abonnement.</p><div class="stores"><a class="btn btn-store" href="https://apps.apple.com/app/id6832506837">Last ned i App Store<small>iPhone</small></a><a class="btn btn-store" href="https://play.google.com/store/apps/details?id=no.mjmm.golfbuddy">Last ned på Google Play<small>Android</small></a></div><p class="muted small">Gratis med reklame, men aldri på scorekortet. PRO fjerner reklamen med et engangskjøp. Ingen abonnement.</p></section>
+<section class="card faq" id="faq"><h2>Spørsmål og svar</h2><h3>Kan vi spille ulike baner på samme golftur?</h3><p>Ja. Handicapet til hver spiller regnes ut fra slope og Course Rating for teen på hver bane, så Stableford-poeng og nettoscore blir rettferdige på tvers av baner.</p><h3>Hva om noen står over en runde?</h3><p>Med Stableford-poeng får de rett og slett ingen poeng for den runden. Med nettoslag havner en spiller med færre runder bak alle med flere runder.</p><h3>Kan vi bruke det til klubbmesterskap?</h3><p>Ja. En golftur i GolfAmigos er bare flere runder og én tabell, så det fungerer like godt for klubbmesterskap, en sesong i golfgjengen eller en helgeturnering.</p><h3>Må alle ha appen?</h3><p>Nei. Én telefon kan føre score for opptil 8 spillere, og tabellen kan deles som en lenke som åpnes i alle nettlesere.</p><h3>Spilles det om penger?</h3><p>Nei. GolfAmigos teller alt i poeng. Ingenting betales eller vinnes i appen.</p></section>
+    <footer><p>GolfAmigos er laget av MJMM Invest AS i Oslo. Kontakt: <a href="mailto:app@mjmm.no">app@mjmm.no</a></p><p><a href="/golfamigos/">Personvernerklæring</a> · <a href="/golfamigos/support.html">Hjelp og kontakt</a> · <a href="https://apps.apple.com/app/id6832506837">App Store</a> · <a href="https://play.google.com/store/apps/details?id=no.mjmm.golfbuddy">Google Play</a></p><p>© 2026 MJMM Invest AS</p></footer>
+  </main>
+</body>
+</html>

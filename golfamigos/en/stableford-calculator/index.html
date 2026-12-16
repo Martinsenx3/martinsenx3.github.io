@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stableford Calculator – Points, Course &amp; Playing Handicap | GolfAmigos</title>
+  <meta name="description" content="Free Stableford calculator: enter Handicap Index, slope, course rating and your scores to get course handicap, playing handicap, strokes per hole and Stableford points.">
+  <link rel="canonical" href="https://martinsenx3.github.io/golfamigos/en/stableford-calculator/">
+  <link rel="alternate" hreflang="en" href="https://martinsenx3.github.io/golfamigos/en/stableford-calculator/">
+  <link rel="alternate" hreflang="nb" href="https://martinsenx3.github.io/golfamigos/no/stableford-kalkulator/">
+  <link rel="alternate" hreflang="sv" href="https://martinsenx3.github.io/golfamigos/sv/poangbogey-raknare/">
+  <link rel="alternate" hreflang="da" href="https://martinsenx3.github.io/golfamigos/da/stableford-beregner/">
+  <link rel="alternate" hreflang="de" href="https://martinsenx3.github.io/golfamigos/de/stableford-rechner/">
+  <link rel="alternate" hreflang="x-default" href="https://martinsenx3.github.io/golfamigos/en/stableford-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GolfAmigos">
+  <meta property="og:title" content="Stableford Calculator – Points, Course &amp; Playing Handicap | GolfAmigos">
+  <meta property="og:description" content="Free Stableford calculator: enter Handicap Index, slope, course rating and your scores to get course handicap, playing handicap, strokes per hole and Stableford points.">
+  <meta property="og:url" content="https://martinsenx3.github.io/golfamigos/en/stableford-calculator/">
+  <meta property="og:image" content="https://martinsenx3.github.io/golfamigos/icon.png">
+  <meta property="og:image:width" content="192">
+  <meta property="og:image:height" content="192">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta name="twitter:card" content="summary">
+  <meta name="apple-itunes-app" content="app-id=6832506837">
+  <meta name="theme-color" content="#0E3B2E">
+  <link rel="icon" type="image/png" href="/golfamigos/icon.png">
+  <link rel="apple-touch-icon" href="/golfamigos/icon.png">
+  <style>
+:root {
+      --bg: #F3F6F4;
+      --surface: #FFFFFF;
+      --border: #DFE7E2;
+      --text: #13201A;
+      --muted: #55665D;
+      --accent: #157347;
+      --hero: #0E3B2E;
+      --hero-text: #FFFFFF;
+      --hero-muted: rgba(255, 255, 255, 0.78);
+      --lime: #7ED957;
+      --field: #FFFFFF;
+      --warn: #9A5B00;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0D1310;
+        --surface: #161F1A;
+        --border: #27342D;
+        --text: #E7EFEA;
+        --muted: #A3B3AA;
+        --accent: #4ADE80;
+        --field: #0D1310;
+        --warn: #F2B65A;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 24px 16px 56px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); }
+    .brand img { width: 48px; height: 48px; border-radius: 11px; }
+    .brand span { color: var(--muted); font-size: 14px; line-height: 1.35; }
+    .brand strong { display: block; color: var(--text); font-size: 18px; }
+    nav.lang { font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+    nav.lang a { color: var(--muted); text-decoration: none; }
+    nav.lang a[aria-current] { color: var(--text); font-weight: 700; }
+    nav.site { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 18px; font-size: 15px; }
+    nav.site a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    nav.site a[aria-current] { color: var(--text); }
+    .hero { background: var(--hero); color: var(--hero-text); border-radius: 20px; padding: 24px 22px; margin-bottom: 16px; }
+    .hero h1 { font-size: 28px; line-height: 1.2; margin: 0 0 10px; }
+    .hero p { color: var(--hero-muted); margin: 0 0 8px; }
+    .hero p a { color: var(--lime); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px 8px; margin-bottom: 16px; }
+    h2 { font-size: 21px; line-height: 1.3; margin: 0 0 8px; }
+    h3 { font-size: 17px; line-height: 1.35; margin: 18px 0 4px; }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 12px; padding-left: 22px; }
+    li { margin: 4px 0; }
+    a { color: var(--accent); }
+    .muted { color: var(--muted); }
+    .small { font-size: 14px; }
+    .meta { color: var(--muted); font-size: 15px; margin-top: -4px; }
+    .play { border-left: 3px solid var(--lime); padding: 2px 0 2px 12px; font-size: 16px; }
+    .points { font-weight: 600; }
+    .more { font-weight: 600; }
+    .stores { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 12px; }
+    .btn {
+      display: inline-flex; flex-direction: column; justify-content: center; align-items: center;
+      flex: 1 1 200px; min-height: 52px; text-align: center; text-decoration: none;
+      font: inherit; font-weight: 700; font-size: 16px; line-height: 1.25;
+      border-radius: 14px; padding: 10px 16px; border: 0; cursor: pointer;
+    }
+    .btn small { display: block; font-weight: 500; font-size: 12px; opacity: 0.85; }
+    .btn-primary { background: var(--lime); color: #0B2A20; }
+    .btn-store { background: var(--accent); color: #FFFFFF; }
+    @media (prefers-color-scheme: dark) { .btn-store { color: #0B2A20; } }
+    .btn-alt { background: transparent; color: var(--accent); border: 1.5px solid var(--border); }
+    .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .links a { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; text-decoration: none; color: var(--text); }
+    .links a strong { display: block; color: var(--accent); font-size: 17px; margin-bottom: 2px; }
+    .links a span { color: var(--muted); font-size: 15px; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 0 14px; }
+    th, td { padding: 6px 6px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    thead th { font-size: 13px; color: var(--muted); font-weight: 700; }
+    td.num, th.num { text-align: right; }
+    .tablewrap { overflow-x: auto; }
+    ol.steps li { margin: 8px 0; }
+    .calc .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 10px; align-items: end; }
+    .calc label { display: block; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .calc input[type=text] {
+      display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 17px; padding: 9px 10px;
+      color: var(--text); background: var(--field); border: 1px solid var(--border); border-radius: 10px;
+    }
+    .calc input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+    .calc input[aria-invalid=true] { border-color: var(--warn); }
+    .seg { border: 0; margin: 0; padding: 0; min-width: 0; }
+    .seg legend { font-size: 14px; font-weight: 600; color: var(--muted); padding: 0; }
+    .seg label { display: inline-flex; align-items: center; gap: 6px; margin: 10px 18px 0 0; font-size: 17px; color: var(--text); font-weight: 600; }
+    .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 10px; }
+    .result { background: var(--hero); color: var(--hero-text); border-radius: 14px; padding: 12px 6px; text-align: center; }
+    .result b { display: block; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .result span { display: block; font-size: 13px; color: var(--hero-muted); line-height: 1.3; margin-top: 4px; }
+    .formula { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .warn { color: var(--warn); font-size: 15px; font-weight: 600; }
+    .warn:empty, .formula:empty { display: none; }
+    table.holes th, table.holes td { text-align: center; padding: 4px 2px; vertical-align: middle; }
+    table.holes thead th { font-size: 12px; }
+    table.holes input[type=text] { width: 2.9em; margin: 0 auto; text-align: center; padding: 6px 2px; font-size: 16px; }
+    table.holes td.out { font-weight: 700; }
+    table.holes tfoot td, table.holes tfoot th { font-weight: 800; border-bottom: 0; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 16px; }
+    .buttons .btn { flex: 1 1 160px; }
+    footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 28px; }
+    footer p { margin: 0 0 6px; }
+    @media (max-width: 480px) {
+      main { padding: 18px 12px 48px; }
+      .hero { padding: 20px 18px; }
+      .hero h1 { font-size: 24px; }
+      .card { padding: 16px 14px 6px; }
+      .result b { font-size: 26px; }
+    }
+  </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Stableford calculator",
+   "url": "https://martinsenx3.github.io/golfamigos/en/stableford-calculator/",
+   "applicationCategory": "SportsApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "inLanguage": "en",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "MJMM Invest AS"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How are Stableford points calculated?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Points per hole = par + strokes received − strokes taken + 2, never below 0. Net par gives 2 points, net birdie 3 and net bogey 1. Net double bogey or worse gives 0."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a good Stableford score?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "36 points over 18 holes means you played exactly to your playing handicap. More than 36 means you played better than your handicap."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What handicap allowance should I use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The recommended allowance is 95% for individual stroke play and Stableford, 85% for four-ball stroke play (best ball), 90% for fourball match play and 100% for singles match play. Your club or competition may set its own. GolfAmigos picks the recommended allowance for each format automatically."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between course handicap and playing handicap?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The course handicap is the number of strokes you get from a given tee, worked out from your Handicap Index, the slope and the course rating. The playing handicap is the course handicap after the handicap allowance for the format, and it is the number of strokes you actually receive in the round."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How are strokes given with a plus handicap?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A plus handicap gives strokes back to the course. You add strokes on the holes with the highest stroke index first, so a +2 player gives back a stroke on SI 18 and SI 17."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "GolfAmigos",
+     "item": "https://martinsenx3.github.io/golfamigos/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Stableford calculator",
+     "item": "https://martinsenx3.github.io/golfamigos/en/stableford-calculator/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <a class="brand" href="/golfamigos/en/"><img src="/golfamigos/icon.png" alt="" width="48" height="48"><span><strong>GolfAmigos</strong>Free golf scorecard for friends</span></a>
+      <nav class="lang" aria-label="Language"><a href="/golfamigos/en/stableford-calculator/" hreflang="en" lang="en" aria-current="page">English</a> <a href="/golfamigos/no/stableford-kalkulator/" hreflang="nb" lang="nb">Norsk</a> <a href="/golfamigos/sv/poangbogey-raknare/" hreflang="sv" lang="sv">Svenska</a> <a href="/golfamigos/da/stableford-beregner/" hreflang="da" lang="da">Dansk</a> <a href="/golfamigos/de/stableford-rechner/" hreflang="de" lang="de">Deutsch</a></nav>
+    </header>
+    <nav class="site" aria-label="GolfAmigos"><a href="/golfamigos/en/">GolfAmigos</a> <a href="/golfamigos/en/stableford-calculator/" aria-current="page">Stableford calculator</a> <a href="/golfamigos/en/golf-games/">Golf games</a> <a href="/golfamigos/en/golf-trip/">Golf trips</a></nav>
+    <section class="hero">
+      <h1>Stableford calculator</h1>
+      <p>Enter your Handicap Index, the slope and course rating of your tee and your score on each hole. The calculator works out your course handicap, playing handicap, the strokes you get on each hole and your Stableford points.</p>
+    </section>
+    <section class="card calc" id="calculator">
+      <form id="calc" autocomplete="off" novalidate>
+        <div class="grid">
+          <label>Handicap Index<input id="hi" name="hi" type="text" inputmode="decimal" value="18.4" placeholder="e.g. 18.4 or +2.1"></label>
+          <label>Slope<input id="slope" name="slope" type="text" inputmode="numeric" value="128"></label>
+          <label>Course Rating (18 holes)<input id="cr" name="cr" type="text" inputmode="decimal" value="71.2"></label>
+          <label>Par<input id="par" name="par" type="text" inputmode="numeric" value="72"></label>
+          <label>Handicap allowance %<input id="allowance" name="allowance" type="text" inputmode="decimal" value="95"></label>
+          <fieldset class="seg"><legend>Holes</legend>
+            <label><input type="radio" name="n" value="18" checked> 18</label>
+            <label><input type="radio" name="n" value="9"> 9</label>
+          </fieldset>
+        </div>
+        <p class="muted small">Plus handicap? Write it as +2.1. For 9 holes, use the 18-hole slope and course rating. Leave a hole blank if you picked up – it scores 0 points.</p>
+        <div class="results" aria-live="polite">
+          <div class="result"><b id="out-ch">–</b><span>Course handicap</span></div>
+          <div class="result"><b id="out-ph">–</b><span>Playing handicap</span></div>
+          <div class="result"><b id="out-pts">–</b><span>Stableford points</span></div>
+        </div>
+        <p class="formula" id="formula"></p>
+        <p class="warn" id="warn" role="status"></p>
+        <div class="tablewrap">
+        <table class="holes">
+          <thead><tr><th scope="col">Hole</th><th scope="col">Par</th><th scope="col">SI</th><th scope="col">Score</th><th scope="col">Strokes</th><th scope="col">Points</th></tr></thead>
+          <tbody id="holes"></tbody>
+          <tfoot><tr><th scope="row">Total</th><td id="t-par"></td><td></td><td id="t-gross"></td><td id="t-strokes"></td><td id="t-points"></td></tr></tfoot>
+        </table>
+        </div>
+        <p class="muted small" id="summary"></p>
+        <div class="buttons">
+          <button type="button" class="btn btn-store" id="example">Fill in an example round</button>
+          <button type="button" class="btn btn-alt" id="clear">Clear scores</button>
+        </div>
+      </form>
+    </section>
+    <script>
+var T = {"locale": "en-GB", "ch": "Course handicap", "ph": "Playing handicap", "pct": "%", "err_hi": "Enter a Handicap Index between +10 and 54.", "err_slope": "Slope is a number between 55 and 155.", "err_cr": "Enter the course rating for 18 holes, for example 71.2.", "err_par": "Enter the par for the holes you play.", "err_allowance": "Handicap allowance is a percentage from 0 to 100.", "warn_holes": "Check par, stroke index and score on hole {holes}.", "warn_si": "Each stroke index should be used only once.", "warn_par_sum": "Par {par} is not the same as the sum of the hole pars ({sum}).", "summary": "{played} holes played · {gross} strokes · net {net}", "summary_none": "Enter your scores to see the points for each hole.", "aria_par": "Par, hole {n}", "aria_si": "Stroke index, hole {n}", "aria_score": "Score, hole {n}"};
+(function () {
+  'use strict';
+  // CORE-START: same maths as the GolfAmigos app (src/domain/scoring.ts and round-factory.ts).
+  // Course handicap, unrounded. Ratings are 18-hole values; 9 holes use half the index and half the rating.
+  function courseHandicapExact(hi, slope, cr, par, nine) {
+    var index = nine ? hi / 2 : hi;
+    var rating = nine ? cr / 2 : cr;
+    return index * (slope / 113) + (rating - par);
+  }
+  // Strokes per hole by stroke index; plus handicaps give strokes back from the easiest holes first.
+  function allocateStrokes(playingHandicap, holes) {
+    var n = holes.length;
+    var result = {};
+    if (n === 0) return result;
+    var ranked = holes.slice().sort(function (a, b) { return a.si - b.si; });
+    var giving = playingHandicap < 0;
+    var total = Math.abs(playingHandicap);
+    var base = Math.floor(total / n);
+    var rem = total % n;
+    ranked.forEach(function (hole, i) {
+      var rank = i + 1;
+      var extra = giving ? (rank > n - rem ? 1 : 0) : (rank <= rem ? 1 : 0);
+      var strokes = base + extra;
+      result[hole.number] = giving && strokes ? -strokes : strokes;
+    });
+    return result;
+  }
+  function stablefordPoints(strokes, par, received) {
+    return Math.max(0, par + received - strokes + 2);
+  }
+  // input: { hi, slope, cr, par, allowance (percent), holes: [{ number, par, si, gross|null }] }
+  function compute(input) {
+    var nine = input.holes.length > 0 ? input.holes.length <= 9 : !!input.nine;
+    var exact = courseHandicapExact(input.hi, input.slope, input.cr, input.par, nine);
+    var ch = Math.round(exact);
+    var phExact = exact * (input.allowance / 100);
+    var ph = Math.round(phExact);
+    var received = allocateStrokes(ph, input.holes);
+    var totals = { played: 0, gross: 0, net: 0, points: 0, par: 0, strokes: 0 };
+    var rows = input.holes.map(function (h) {
+      var r = received[h.number] || 0;
+      totals.par += h.par;
+      totals.strokes += r;
+      if (h.gross == null) return { number: h.number, received: r, points: null, net: null };
+      var pts = stablefordPoints(h.gross, h.par, r);
+      totals.played += 1;
+      totals.gross += h.gross;
+      totals.net += h.gross - r;
+      totals.points += pts;
+      return { number: h.number, received: r, points: pts, net: h.gross - r };
+    });
+    return { exact: exact, ch: ch, phExact: phExact, ph: ph, rows: rows, totals: totals };
+  }
+  // CORE-END
+
+  if (typeof document === 'undefined') return;
+  var DEF_PAR = [4, 4, 3, 5, 4, 4, 3, 4, 5, 4, 3, 5, 4, 4, 3, 4, 5, 4];
+  var DEF_SI = [7, 3, 15, 11, 1, 9, 17, 5, 13, 10, 18, 4, 8, 2, 16, 12, 6, 14];
+  var EXAMPLE = [5, 6, 3, 6, 7, 5, 4, 5, 6, 5, 4, 7, 5, 6, 3, 5, 6, 5];
+  var state = { n: 18, par: DEF_PAR.map(String), si: DEF_SI.map(String), score: DEF_PAR.map(function () { return ''; }) };
+  var nf = new Intl.NumberFormat(T.locale, { maximumFractionDigits: 2 });
+  var nf1 = new Intl.NumberFormat(T.locale, { maximumFractionDigits: 1 });
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fill(t, v) { return t.replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? v[k] : m; }); }
+  function dec(s) {
+    s = String(s).trim().replace(',', '.').replace('−', '-');
+    if (!/^[+-]?\d+(\.\d+)?$/.test(s)) return NaN;
+    return Number(s);
+  }
+  // A Handicap Index of +2.1 (or -2.1) is a plus handicap: -2.1 in the formula.
+  function index(s) {
+    s = String(s).trim();
+    var plus = /^[+\-−]/.test(s);
+    var v = dec(s.replace(/^[+\-−]\s*/, ''));
+    return plus ? -v : v;
+  }
+  function int(s) { s = String(s).trim(); return /^\d{1,2}$/.test(s) ? Number(s) : NaN; }
+  function hcp(n) { return n < 0 ? '+' + Math.abs(n) : String(n); }
+  function signed(n) { return n < 0 ? '−' + nf.format(Math.abs(n)) : nf.format(n); }
+  function inRange(v, lo, hi) { return isFinite(v) && v >= lo && v <= hi; }
+
+  function rows() {
+    var h = '';
+    for (var i = 0; i < state.n; i++) {
+      var no = i + 1;
+      h += '<tr><th scope="row">' + no + '</th>' +
+        '<td><input type="text" inputmode="numeric" maxlength="1" data-k="par" data-i="' + i + '" value="' + esc(state.par[i]) + '" aria-label="' + esc(fill(T.aria_par, { n: no })) + '"></td>' +
+        '<td><input type="text" inputmode="numeric" maxlength="2" data-k="si" data-i="' + i + '" value="' + esc(state.si[i]) + '" aria-label="' + esc(fill(T.aria_si, { n: no })) + '"></td>' +
+        '<td><input type="text" inputmode="numeric" maxlength="2" data-k="score" data-i="' + i + '" value="' + esc(state.score[i]) + '" aria-label="' + esc(fill(T.aria_score, { n: no })) + '"></td>' +
+        '<td class="out" id="r' + i + '"></td><td class="out" id="p' + i + '"></td></tr>';
+    }
+    $('holes').innerHTML = h;
+  }
+  function parSum() {
+    var s = 0;
+    for (var i = 0; i < state.n; i++) { var p = int(state.par[i]); if (!isFinite(p)) return null; s += p; }
+    return s;
+  }
+  function syncPar() { var s = parSum(); if (s != null) $('par').value = String(s); }
+  function mark(el, bad) { if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); }
+
+  function recalc() {
+    var hi = index($('hi').value), slope = dec($('slope').value), cr = dec($('cr').value);
+    var par = int($('par').value), allowance = dec($('allowance').value);
+    var errs = [];
+    var checks = [
+      ['hi', inRange(hi, -10, 54), T.err_hi], ['slope', inRange(slope, 55, 155), T.err_slope],
+      ['cr', inRange(cr, 40, 90), T.err_cr], ['par', inRange(par, 27, 80), T.err_par],
+      ['allowance', inRange(allowance, 0, 100), T.err_allowance]
+    ];
+    checks.forEach(function (c) { mark($(c[0]), !c[1]); if (!c[1]) errs.push(c[2]); });
+    var holes = [], badHoles = [], seen = {}, dup = false;
+    for (var i = 0; i < state.n; i++) {
+      var p = int(state.par[i]), si = int(state.si[i]), raw = String(state.score[i]).trim();
+      var g = raw === '' ? null : int(raw);
+      var inputs = $('holes').rows[i].querySelectorAll('input');
+      var okP = inRange(p, 2, 7), okS = inRange(si, 1, 18), okG = g === null || inRange(g, 1, 20);
+      mark(inputs[0], !okP); mark(inputs[1], !okS); mark(inputs[2], !okG);
+      if (!okP || !okS || !okG) { badHoles.push(i + 1); continue; }
+      if (seen[si]) dup = true;
+      seen[si] = true;
+      holes.push({ number: i + 1, par: p, si: si, gross: g });
+    }
+    var warn = errs.slice();
+    if (badHoles.length) warn.push(fill(T.warn_holes, { holes: badHoles.join(', ') }));
+    else if (dup) warn.push(fill(T.warn_si, { n: state.n }));
+    var sum = parSum();
+    if (!errs.length && sum != null && sum !== par) warn.push(fill(T.warn_par_sum, { par: par, sum: sum }));
+    $('warn').textContent = warn.join(' ');
+
+    if (errs.length || badHoles.length) {
+      ['out-ch', 'out-ph', 'out-pts', 't-par', 't-gross', 't-strokes', 't-points'].forEach(function (id) { $(id).textContent = '–'; });
+      for (var k = 0; k < state.n; k++) { $('r' + k).textContent = ''; $('p' + k).textContent = ''; }
+      $('formula').textContent = '';
+      $('summary').textContent = '';
+      return;
+    }
+    var res = compute({ hi: hi, slope: slope, cr: cr, par: par, allowance: allowance, holes: holes });
+    var nine = state.n <= 9;
+    var hiTxt = nine ? '(' + signed(hi) + ' / 2)' : (hi < 0 ? '(' + signed(hi) + ')' : nf1.format(hi));
+    var crTxt = nine ? nf.format(cr) + ' / 2' : nf.format(cr);
+    $('formula').textContent =
+      T.ch + ': ' + hiTxt + ' × ' + nf.format(slope) + ' / 113 + (' + crTxt + ' − ' + par + ') = ' + signed(res.exact) +
+      ' → ' + hcp(res.ch) + '. ' + T.ph + ': ' + signed(res.exact) + ' × ' + nf.format(allowance) + T.pct + ' = ' +
+      signed(res.phExact) + ' → ' + hcp(res.ph) + '.';
+    $('out-ch').textContent = hcp(res.ch);
+    $('out-ph').textContent = hcp(res.ph);
+    $('out-pts').textContent = res.totals.played ? String(res.totals.points) : '–';
+    res.rows.forEach(function (r, idx) {
+      $('r' + idx).textContent = r.received < 0 ? '−' + Math.abs(r.received) : String(r.received);
+      $('p' + idx).textContent = r.points == null ? '' : String(r.points);
+    });
+    $('t-par').textContent = String(res.totals.par);
+    $('t-gross').textContent = res.totals.played ? String(res.totals.gross) : '';
+    $('t-strokes').textContent = res.totals.strokes < 0 ? '−' + Math.abs(res.totals.strokes) : String(res.totals.strokes);
+    $('t-points').textContent = res.totals.played ? String(res.totals.points) : '';
+    $('summary').textContent = res.totals.played
+      ? fill(T.summary, { played: res.totals.played, gross: res.totals.gross, net: res.totals.net })
+      : T.summary_none;
+  }
+
+  $('calc').addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.dataset && t.dataset.k) {
+      state[t.dataset.k][Number(t.dataset.i)] = t.value;
+      if (t.dataset.k === 'par') syncPar();
+    }
+    recalc();
+  });
+  $('calc').addEventListener('change', function (e) {
+    if (e.target.name === 'n') {
+      state.n = Number(e.target.value);
+      rows();
+      syncPar();
+      recalc();
+    }
+  });
+  $('calc').addEventListener('submit', function (e) { e.preventDefault(); });
+  $('example').addEventListener('click', function () {
+    $('hi').value = nf1.format(18.4);
+    $('slope').value = '128';
+    $('cr').value = nf1.format(71.2);
+    $('allowance').value = '95';
+    state.n = 18;
+    document.querySelector('input[name=n][value="18"]').checked = true;
+    state.par = DEF_PAR.map(String);
+    state.si = DEF_SI.map(String);
+    state.score = EXAMPLE.map(String);
+    rows();
+    syncPar();
+    recalc();
+  });
+  $('clear').addEventListener('click', function () {
+    state.score = state.score.map(function () { return ''; });
+    rows();
+    recalc();
+  });
+  rows();
+  recalc();
+})();
+    </script>
+<section class="card cta"><h2>Let the app do this for the whole group</h2><p>GolfAmigos counts Stableford points for up to 8 players on one phone, hole by hole, with a live leaderboard. Enter the handicaps once and play. Free, works offline, no subscription.</p><div class="stores"><a class="btn btn-store" href="https://apps.apple.com/app/id6832506837">Download on the App Store<small>iPhone</small></a><a class="btn btn-store" href="https://play.google.com/store/apps/details?id=no.mjmm.golfbuddy">Get it on Google Play<small>Android</small></a></div><p class="muted small">Free with ads, never on the scorecard. PRO removes the ads with a one-time purchase. No subscription.</p></section>
+    <section class="card" id="how-stableford-works">
+      <h2>How Stableford works</h2>
+      <p>In Stableford you score points on each hole against your own net par: the par of the hole plus the strokes your handicap gives you there. The player with the most points wins.</p>
+      <table>
+        <thead><tr><th>Score on the hole</th><th class="num">Points</th></tr></thead>
+        <tbody>
+          <tr><td>Net double bogey or worse</td><td class="num">0</td></tr>
+          <tr><td>Net bogey</td><td class="num">1</td></tr>
+          <tr><td>Net par</td><td class="num">2</td></tr>
+          <tr><td>Net birdie</td><td class="num">3</td></tr>
+          <tr><td>Net eagle</td><td class="num">4</td></tr>
+          <tr><td>Net albatross</td><td class="num">5</td></tr>
+        </tbody>
+      </table>
+      <p>As a formula: <strong>points = par + strokes received − strokes taken + 2</strong>, and never less than 0. A bad hole can't cost you more than a zero, so once you can no longer score on a hole you simply pick up. Net par on every hole gives 36 points over 18 holes – that means you played to your handicap.</p>
+    </section>
+    <section class="card" id="how-the-handicap-is-calculated">
+      <h2>How the handicap is calculated</h2>
+      <ol>
+        <li><strong>Course handicap</strong> = Handicap Index × (Slope ÷ 113) + (Course Rating − Par), rounded to a whole number. It is the number of strokes you get from that tee.</li>
+        <li><strong>Playing handicap</strong> = course handicap × handicap allowance, rounded. Use the unrounded course handicap here, so you only round once. The recommended allowance for individual stroke play and Stableford is 95%.</li>
+        <li><strong>Strokes per hole</strong> follow the stroke index (SI) on the scorecard. With playing handicap 19 on 18 holes you get one stroke on every hole and a second one on SI 1. With a plus handicap you give strokes back, starting on the hole with the highest stroke index.</li>
+      </ol>
+      <p><strong>9 holes:</strong> use the slope and course rating for 18 holes. The calculator uses half your Handicap Index and half the course rating against the par of the nine holes, just like the GolfAmigos app.</p>
+      <p class="muted small">Rounding: the WHS applies the allowance to the unrounded course handicap to avoid rounding twice, and so do this calculator and the GolfAmigos app. Rounding the course handicap first gives a playing handicap that is one stroke off in roughly one case in four.</p>
+      <h3>Worked example</h3>
+      <p>Handicap Index 18.4, slope 128, course rating 71.2, par 72, allowance 95%:</p>
+      <ul>
+        <li>Course handicap: 18.4 × 128 ÷ 113 + (71.2 − 72) = 20.04 → <strong>20</strong></li>
+        <li>Playing handicap: 20.04 × 95% = 19.04 → <strong>19</strong></li>
+        <li>Strokes: 1 on every hole and 2 on SI 1</li>
+        <li>Par 4, SI 7, you take 5: 4 + 1 − 5 + 2 = <strong>2 points</strong></li>
+        <li>Par 3, SI 15, you take 3: 3 + 1 − 3 + 2 = <strong>3 points</strong></li>
+        <li>Par 4, SI 1, you take 7: 4 + 2 − 7 + 2 = <strong>1 point</strong></li>
+      </ul>
+      <p>Tap “Fill in an example round” above to see the whole card: 93 strokes, net 74 and 34 points.</p>
+    </section>
+<section class="card faq" id="faq"><h2>Questions and answers</h2><h3>How are Stableford points calculated?</h3><p>Points per hole = par + strokes received − strokes taken + 2, never below 0. Net par gives 2 points, net birdie 3 and net bogey 1. Net double bogey or worse gives 0.</p><h3>What is a good Stableford score?</h3><p>36 points over 18 holes means you played exactly to your playing handicap. More than 36 means you played better than your handicap.</p><h3>What handicap allowance should I use?</h3><p>The recommended allowance is 95% for individual stroke play and Stableford, 85% for four-ball stroke play (best ball), 90% for fourball match play and 100% for singles match play. Your club or competition may set its own. GolfAmigos picks the recommended allowance for each format automatically.</p><h3>What is the difference between course handicap and playing handicap?</h3><p>The course handicap is the number of strokes you get from a given tee, worked out from your Handicap Index, the slope and the course rating. The playing handicap is the course handicap after the handicap allowance for the format, and it is the number of strokes you actually receive in the round.</p><h3>How are strokes given with a plus handicap?</h3><p>A plus handicap gives strokes back to the course. You add strokes on the holes with the highest stroke index first, so a +2 player gives back a stroke on SI 18 and SI 17.</p></section>
+    <footer><p>GolfAmigos is made by MJMM Invest AS in Oslo, Norway. Contact: <a href="mailto:app@mjmm.no">app@mjmm.no</a></p><p><a href="/golfamigos/">Privacy policy</a> · <a href="/golfamigos/support.html">Help and support</a> · <a href="https://apps.apple.com/app/id6832506837">App Store</a> · <a href="https://play.google.com/store/apps/details?id=no.mjmm.golfbuddy">Google Play</a></p><p>© 2026 MJMM Invest AS</p></footer>
+  </main>
+</body>
+</html>

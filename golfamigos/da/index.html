@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GolfAmigos – gratis scorekort-app til golf med venner</title>
+  <meta name="description" content="Gratis scorekort til golf med op til 8 spillere på én telefon: Stableford, hulspil, skins, Nassau, Wolf, Vegas og samlet stilling for golfturen. Virker offline. Intet abonnement.">
+  <link rel="canonical" href="https://martinsenx3.github.io/golfamigos/da/">
+  <link rel="alternate" hreflang="en" href="https://martinsenx3.github.io/golfamigos/en/">
+  <link rel="alternate" hreflang="nb" href="https://martinsenx3.github.io/golfamigos/no/">
+  <link rel="alternate" hreflang="sv" href="https://martinsenx3.github.io/golfamigos/sv/">
+  <link rel="alternate" hreflang="da" href="https://martinsenx3.github.io/golfamigos/da/">
+  <link rel="alternate" hreflang="de" href="https://martinsenx3.github.io/golfamigos/de/">
+  <link rel="alternate" hreflang="x-default" href="https://martinsenx3.github.io/golfamigos/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GolfAmigos">
+  <meta property="og:title" content="GolfAmigos – gratis scorekort-app til golf med venner">
+  <meta property="og:description" content="Gratis scorekort til golf med op til 8 spillere på én telefon: Stableford, hulspil, skins, Nassau, Wolf, Vegas og samlet stilling for golfturen. Virker offline. Intet abonnement.">
+  <meta property="og:url" content="https://martinsenx3.github.io/golfamigos/da/">
+  <meta property="og:image" content="https://martinsenx3.github.io/golfamigos/icon.png">
+  <meta property="og:image:width" content="192">
+  <meta property="og:image:height" content="192">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta name="twitter:card" content="summary">
+  <meta name="apple-itunes-app" content="app-id=6832506837">
+  <meta name="theme-color" content="#0E3B2E">
+  <link rel="icon" type="image/png" href="/golfamigos/icon.png">
+  <link rel="apple-touch-icon" href="/golfamigos/icon.png">
+  <style>
+:root {
+      --bg: #F3F6F4;
+      --surface: #FFFFFF;
+      --border: #DFE7E2;
+      --text: #13201A;
+      --muted: #55665D;
+      --accent: #157347;
+      --hero: #0E3B2E;
+      --hero-text: #FFFFFF;
+      --hero-muted: rgba(255, 255, 255, 0.78);
+      --lime: #7ED957;
+      --field: #FFFFFF;
+      --warn: #9A5B00;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0D1310;
+        --surface: #161F1A;
+        --border: #27342D;
+        --text: #E7EFEA;
+        --muted: #A3B3AA;
+        --accent: #4ADE80;
+        --field: #0D1310;
+        --warn: #F2B65A;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 24px 16px 56px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); }
+    .brand img { width: 48px; height: 48px; border-radius: 11px; }
+    .brand span { color: var(--muted); font-size: 14px; line-height: 1.35; }
+    .brand strong { display: block; color: var(--text); font-size: 18px; }
+    nav.lang { font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+    nav.lang a { color: var(--muted); text-decoration: none; }
+    nav.lang a[aria-current] { color: var(--text); font-weight: 700; }
+    nav.site { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 18px; font-size: 15px; }
+    nav.site a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    nav.site a[aria-current] { color: var(--text); }
+    .hero { background: var(--hero); color: var(--hero-text); border-radius: 20px; padding: 24px 22px; margin-bottom: 16px; }
+    .hero h1 { font-size: 28px; line-height: 1.2; margin: 0 0 10px; }
+    .hero p { color: var(--hero-muted); margin: 0 0 8px; }
+    .hero p a { color: var(--lime); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px 8px; margin-bottom: 16px; }
+    h2 { font-size: 21px; line-height: 1.3; margin: 0 0 8px; }
+    h3 { font-size: 17px; line-height: 1.35; margin: 18px 0 4px; }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 0 0 12px; padding-left: 22px; }
+    li { margin: 4px 0; }
+    a { color: var(--accent); }
+    .muted { color: var(--muted); }
+    .small { font-size: 14px; }
+    .meta { color: var(--muted); font-size: 15px; margin-top: -4px; }
+    .play { border-left: 3px solid var(--lime); padding: 2px 0 2px 12px; font-size: 16px; }
+    .points { font-weight: 600; }
+    .more { font-weight: 600; }
+    .stores { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 12px; }
+    .btn {
+      display: inline-flex; flex-direction: column; justify-content: center; align-items: center;
+      flex: 1 1 200px; min-height: 52px; text-align: center; text-decoration: none;
+      font: inherit; font-weight: 700; font-size: 16px; line-height: 1.25;
+      border-radius: 14px; padding: 10px 16px; border: 0; cursor: pointer;
+    }
+    .btn small { display: block; font-weight: 500; font-size: 12px; opacity: 0.85; }
+    .btn-primary { background: var(--lime); color: #0B2A20; }
+    .btn-store { background: var(--accent); color: #FFFFFF; }
+    @media (prefers-color-scheme: dark) { .btn-store { color: #0B2A20; } }
+    .btn-alt { background: transparent; color: var(--accent); border: 1.5px solid var(--border); }
+    .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .links a { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; text-decoration: none; color: var(--text); }
+    .links a strong { display: block; color: var(--accent); font-size: 17px; margin-bottom: 2px; }
+    .links a span { color: var(--muted); font-size: 15px; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 0 14px; }
+    th, td { padding: 6px 6px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    thead th { font-size: 13px; color: var(--muted); font-weight: 700; }
+    td.num, th.num { text-align: right; }
+    .tablewrap { overflow-x: auto; }
+    ol.steps li { margin: 8px 0; }
+    .calc .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 10px; align-items: end; }
+    .calc label { display: block; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .calc input[type=text] {
+      display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 17px; padding: 9px 10px;
+      color: var(--text); background: var(--field); border: 1px solid var(--border); border-radius: 10px;
+    }
+    .calc input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+    .calc input[aria-invalid=true] { border-color: var(--warn); }
+    .seg { border: 0; margin: 0; padding: 0; min-width: 0; }
+    .seg legend { font-size: 14px; font-weight: 600; color: var(--muted); padding: 0; }
+    .seg label { display: inline-flex; align-items: center; gap: 6px; margin: 10px 18px 0 0; font-size: 17px; color: var(--text); font-weight: 600; }
+    .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 10px; }
+    .result { background: var(--hero); color: var(--hero-text); border-radius: 14px; padding: 12px 6px; text-align: center; }
+    .result b { display: block; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .result span { display: block; font-size: 13px; color: var(--hero-muted); line-height: 1.3; margin-top: 4px; }
+    .formula { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .warn { color: var(--warn); font-size: 15px; font-weight: 600; }
+    .warn:empty, .formula:empty { display: none; }
+    table.holes th, table.holes td { text-align: center; padding: 4px 2px; vertical-align: middle; }
+    table.holes thead th { font-size: 12px; }
+    table.holes input[type=text] { width: 2.9em; margin: 0 auto; text-align: center; padding: 6px 2px; font-size: 16px; }
+    table.holes td.out { font-weight: 700; }
+    table.holes tfoot td, table.holes tfoot th { font-weight: 800; border-bottom: 0; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 16px; }
+    .buttons .btn { flex: 1 1 160px; }
+    footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 28px; }
+    footer p { margin: 0 0 6px; }
+    @media (max-width: 480px) {
+      main { padding: 18px 12px 48px; }
+      .hero { padding: 20px 18px; }
+      .hero h1 { font-size: 24px; }
+      .card { padding: 16px 14px 6px; }
+      .result b { font-size: 26px; }
+    }
+  </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "GolfAmigos",
+   "alternateName": "GolfAmigos: scorekort til golf",
+   "description": "Gratis scorekort til golf med op til 8 spillere på én telefon: Stableford, hulspil, skins, Nassau, Wolf, Vegas og samlet stilling for golfturen. Virker offline. Intet abonnement.",
+   "url": "https://martinsenx3.github.io/golfamigos/da/",
+   "image": "https://martinsenx3.github.io/golfamigos/icon.png",
+   "operatingSystem": "iOS, Android",
+   "applicationCategory": "SportsApplication",
+   "inLanguage": "da",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "DKK"
+   },
+   "author": {
+    "@type": "Organization",
+    "name": "MJMM Invest AS",
+    "email": "app@mjmm.no"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "MJMM Invest AS"
+   },
+   "sameAs": [
+    "https://apps.apple.com/app/id6832506837",
+    "https://play.google.com/store/apps/details?id=no.mjmm.golfbuddy"
+   ],
+   "featureList": [
+    "Ét tryk pr. hul, op til 8 spillere på én telefon",
+    "Slagspil, Stableford, hulspil, skins, bedste bold, firebold, scramble, foursome, greensome, Chapman",
+    "Nassau med press, Wolf, Vegas, Bingo Bango Bongo, Peoria",
+    "Sidespil: tættest på flaget, længste drive, dots, olympisk",
+    "Samlet stilling for golfturen over flere runder og baner",
+    "Spillehandicap og tildelte slag pr. hul beregnes",
+    "Virker offline"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Er GolfAmigos gratis?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Alle funktioner er gratis. Gratisversionen viser reklamer, men aldrig på scorekortet. GolfAmigos PRO er et engangskøb, der fjerner reklamerne. Der er intet abonnement."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Skal mine medspillere have appen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nej. Du kan føre score for op til 8 spillere på én telefon, og de andre behøver hverken app eller konto."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Virker appen uden mobildækning?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Scorekortet virker offline, så du kan føre score overalt på banen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Regner GolfAmigos Stableford-point og nettoscore ud?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Indtast hver spillers handicapindeks og teestedets slope og Course Rating én gang, så regner appen spillehandicap, tildelte slag pr. hul, nettoscore og Stableford-point ud."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Er handicappet i appen officielt?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nej. GolfAmigos-HCP er et uofficielt skøn baseret på runderne i appen, beregnet efter WHS-modellen. Appen indberetter ikke score til noget handicapsystem."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "GolfAmigos",
+     "item": "https://martinsenx3.github.io/golfamigos/da/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <a class="brand" href="/golfamigos/da/"><img src="/golfamigos/icon.png" alt="" width="48" height="48"><span><strong>GolfAmigos</strong>Gratis scorekort til golf med venner</span></a>
+      <nav class="lang" aria-label="Sprog"><a href="/golfamigos/en/" hreflang="en" lang="en">English</a> <a href="/golfamigos/no/" hreflang="nb" lang="nb">Norsk</a> <a href="/golfamigos/sv/" hreflang="sv" lang="sv">Svenska</a> <a href="/golfamigos/da/" hreflang="da" lang="da" aria-current="page">Dansk</a> <a href="/golfamigos/de/" hreflang="de" lang="de">Deutsch</a></nav>
+    </header>
+    <nav class="site" aria-label="GolfAmigos"><a href="/golfamigos/da/" aria-current="page">GolfAmigos</a> <a href="/golfamigos/da/stableford-beregner/">Stableford-beregner</a> <a href="/golfamigos/da/golfspil/">Golfspil</a> <a href="/golfamigos/da/golftur/">Golftur</a></nav>
+    <section class="hero">
+      <h1>Gratis scorekort-app til golf med venner</h1>
+      <p>GolfAmigos fører score for hele gruppen på én telefon. Ét tryk pr. hul, handicap regnet ud for dig og liveresultater – til Stableford, hulspil, skins, Wolf og meget mere. Gratis til iPhone og Android.</p>
+      <div class="stores"><a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6832506837?pt=128299197&amp;ct=web-da-home&amp;mt=8">Hent i App Store<small>iPhone</small></a><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=no.mjmm.golfbuddy&amp;referrer=utm_source%3Dgolfamigos%26utm_medium%3Dweb%26utm_campaign%3Dweb-da-home">Hent på Google Play<small>Android</small></a></div>
+      <p class="small">Gratis med reklamer, men aldrig på scorekortet. PRO fjerner reklamerne med et engangskøb. Intet abonnement.</p>
+    </section>
+    <section class="card">
+      <h2>Et scorekort, der er hurtigt på banen</h2>
+      <ul>
+        <li>Ét tryk pr. hul, store knapper, swipe mellem hullerne</li>
+        <li>Op til 8 spillere på én telefon – venner, børn og gæster behøver hverken app eller konto</li>
+        <li>Brutto og netto, spillehandicap og tildelte slag pr. hul beregnes automatisk</li>
+        <li>Putts, fairwaytræffere, GIR og strafslag, hvis du vil</li>
+        <li>Virker offline, og skærmen forbliver tændt, mens du spiller</li>
+        <li>Liveresultater på hvert hul og et resultatkort, du kan dele efter runden</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Spilformer og sidespil</h2>
+      <p>Vælg spilform, før I slår ud, så tæller GolfAmigos for jer:</p>
+      <ul>
+        <li><strong>Klassisk:</strong> slagspil, Stableford og hulspil</li>
+        <li><strong>Hold:</strong> bedste bold, firebold, scramble, foursome, greensome og Chapman</li>
+        <li><strong>Spil:</strong> skins, Nassau med automatisk press, Wolf, Vegas og Bingo Bango Bongo</li>
+        <li><strong>Peoria:</strong> handicap, der regnes ud efter runden ud fra skjulte huller – til grupper, hvor ikke alle har handicap</li>
+      </ul>
+      <p>Tilføj sidespil i enhver runde: tættest på flaget, længste drive, dots (birdies, greenies og sandies) og olympisk putting. Alt tælles i point – aldrig penge.</p>
+      <p class="more"><a href="/golfamigos/da/golfspil/">Sådan fungerer golfspillene →</a></p>
+    </section>
+    <section class="card">
+      <h2>Golftur, golfrejse og klubmesterskab</h2>
+      <p>Én samlet stilling over flere runder og baner. Læg Stableford-point eller nettoslag sammen runde for runde, og del gruppen i to hold, hvis I vil: I hver flight møder hver spiller hver spiller fra det andet hold om ét point. Del stillingen som billede eller som link, der kan åbnes i enhver browser.</p>
+      <p class="more"><a href="/golfamigos/da/golftur/">Sådan laver du en samlet stilling for golfturen →</a></p>
+    </section>
+    <section class="card">
+      <h2>Konkurrer og bliv bedre</h2>
+      <ul>
+        <li>Udfordr venner med et link – de spiller mod din runde uden konto</li>
+        <li>Ligatabel for den faste gruppe, fair på tværs af baner</li>
+        <li>Golfstatistik fra dine egne runder</li>
+        <li>Uofficielt handicapskøn, beregnet efter WHS-modellen</li>
+        <li>12 sprog, bl.a. dansk, norsk, svensk, tysk og engelsk</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Intet abonnement</h2>
+      <p>Alle funktioner er gratis. Gratisversionen viser reklamer, men aldrig på scorekortet, mens du spiller. GolfAmigos PRO fjerner reklamerne med et engangskøb. Der er intet abonnement.</p>
+    </section>
+    <div class="links">
+      <a href="/golfamigos/da/stableford-beregner/"><strong>Stableford-beregner</strong><span>Banehandicap, spillehandicap og point pr. hul</span></a>
+      <a href="/golfamigos/da/golfspil/"><strong>Golfspil</strong><span>Regler for Wolf, Nassau, skins, Vegas og sidespil</span></a>
+      <a href="/golfamigos/da/golftur/"><strong>Samlet stilling for golfturen</strong><span>Én tabel over flere runder og baner</span></a>
+    </div>
+<section class="card faq" id="faq"><h2>Spørgsmål og svar</h2><h3>Er GolfAmigos gratis?</h3><p>Ja. Alle funktioner er gratis. Gratisversionen viser reklamer, men aldrig på scorekortet. GolfAmigos PRO er et engangskøb, der fjerner reklamerne. Der er intet abonnement.</p><h3>Skal mine medspillere have appen?</h3><p>Nej. Du kan føre score for op til 8 spillere på én telefon, og de andre behøver hverken app eller konto.</p><h3>Virker appen uden mobildækning?</h3><p>Ja. Scorekortet virker offline, så du kan føre score overalt på banen.</p><h3>Regner GolfAmigos Stableford-point og nettoscore ud?</h3><p>Ja. Indtast hver spillers handicapindeks og teestedets slope og Course Rating én gang, så regner appen spillehandicap, tildelte slag pr. hul, nettoscore og Stableford-point ud.</p><h3>Er handicappet i appen officielt?</h3><p>Nej. GolfAmigos-HCP er et uofficielt skøn baseret på runderne i appen, beregnet efter WHS-modellen. Appen indberetter ikke score til noget handicapsystem.</p></section>
+<section class="card cta"><h2>Før score for hele gruppen</h2><p>GolfAmigos er et gratis scorekort til golf på iPhone og Android. Ét tryk pr. hul, op til 8 spillere på én telefon, og pointene bliver regnet ud for dig.</p><div class="stores"><a class="btn btn-store" href="https://apps.apple.com/app/apple-store/id6832506837?pt=128299197&amp;ct=web-da-home&amp;mt=8">Hent i App Store<small>iPhone</small></a><a class="btn btn-store" href="https://play.google.com/store/apps/details?id=no.mjmm.golfbuddy&amp;referrer=utm_source%3Dgolfamigos%26utm_medium%3Dweb%26utm_campaign%3Dweb-da-home">Hent på Google Play<small>Android</small></a></div><p class="muted small">Gratis med reklamer, men aldrig på scorekortet. PRO fjerner reklamerne med et engangskøb. Intet abonnement.</p></section>
+    <footer><p>GolfAmigos er lavet af MJMM Invest AS i Oslo, Norge. Kontakt: <a href="mailto:app@mjmm.no">app@mjmm.no</a></p><p><a href="/golfamigos/">Privatlivspolitik</a> · <a href="/golfamigos/support.html">Hjælp og support</a> · <a href="https://apps.apple.com/app/apple-store/id6832506837?pt=128299197&amp;ct=web-da-home&amp;mt=8">App Store</a> · <a href="https://play.google.com/store/apps/details?id=no.mjmm.golfbuddy&amp;referrer=utm_source%3Dgolfamigos%26utm_medium%3Dweb%26utm_campaign%3Dweb-da-home">Google Play</a></p><p>© 2026 MJMM Invest AS</p></footer>
+  </main>
+</body>
+</html>

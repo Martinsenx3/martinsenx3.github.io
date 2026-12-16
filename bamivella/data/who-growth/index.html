@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WHO growth reference data – Bamivella</title>
+  <meta name="description" content="The WHO Child Growth Standards data that the Bamivella app downloads for its growth chart, with its source and its GPL-3.0 licence.">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="../../"><img src="../../assets/mark.svg" alt="">bamivella</a>
+    <nav aria-label="Main">
+      <a href="../../support/">Support</a>
+      <a href="../../privacy/">Privacy</a>
+    </nav>
+  </header>
+
+  <main class="wrap narrow doc">
+    <p class="eyebrow">Open data</p>
+    <h1>WHO growth reference data</h1>
+    <p class="lead">The growth chart in Bamivella draws your child's own measurements over reference bands from the WHO Child Growth Standards (2006). This page publishes that data, where it comes from and its licence.</p>
+
+    <h2>The file</h2>
+    <p><a href="growth.json">growth.json</a> holds the L, M and S parameters for weight-for-age, length/height-for-age and head-circumference-for-age, for boys and girls, from month 0 to 60.</p>
+
+    <h2>Source and changes</h2>
+    <ul>
+      <li><strong>Source:</strong> WHO's R package <code>anthro</code>, © World Health Organization: <a href="https://github.com/WorldHealthOrganization/anthro">github.com/WorldHealthOrganization/anthro</a> (data-raw/growthstandards, commit b776d8a12b1c97369c748b561159fd2ec4f4db58).</li>
+      <li><strong>Changes (MJMM Invest AS, 16 December 2026):</strong> the daily tables were linearly interpolated at day = month × 30.4375 (the method behind WHO's monthly tables) and written as JSON by <a href="build_growth.py"><code>build_growth.py</code></a> (the script, in this folder). The values were checked against WHO's monthly tables.</li>
+    </ul>
+
+    <h2>Licence</h2>
+    <p>The data is licensed under the GNU General Public License v3.0 (<a href="LICENSE.md">full text</a>). It is distributed separately from the app, and anyone may copy, change and share it under that licence.</p>
+
+    <h2>How the app uses it</h2>
+    <p>The app downloads this file about once a month and keeps it on the phone. The request contains nothing about you or your child; see the <a href="../../privacy/#health">privacy policy</a>. Bamivella never names a percentile and never says whether a measurement is good or bad: ask your health visitor or doctor about that.</p>
+    <p class="muted small">Not created or endorsed by the World Health Organization.</p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 MJMM Invest AS · Bamivella</span>
+      <span><a href="../../support/">Support</a> · <a href="../../privacy/">Privacy policy</a> · <a href="../../terms/">Terms of use</a> · <a href="../../health-data/">Consumer Health Data Privacy Policy</a></span>
+    </div>
+  </footer>
+</body>
+</html>

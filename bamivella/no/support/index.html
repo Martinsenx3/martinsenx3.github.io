@@ -47,7 +47,7 @@
     <h2>Eksport og sikkerhetskopi</h2>
     <details>
       <summary>Hvordan tar jeg sikkerhetskopi?</summary>
-      <p>Innstillinger → Eksport og sikkerhetskopi → Lagre en full sikkerhetskopi. Du får én fil med barn, babylogg, minner, mat, kalender, oppgaver, lister, rutiner og navn. Svangerskapsprofilen kan du ta med hvis du vil. Bilder er ikke med; de blir i bildebiblioteket. Oppbevar filen privat: den er ikke kryptert.</p>
+      <p>Innstillinger → Eksport og sikkerhetskopi → Lagre en full sikkerhetskopi. Du får én fil med barn, babylogg, helsenotater, minner, mat, kalender, oppgaver, lister, rutiner og navn. Svangerskapsprofilen kan du ta med hvis du vil. Bilder er ikke med; de blir i bildebiblioteket. Oppbevar filen privat: den er ikke kryptert.</p>
     </details>
     <details>
       <summary>Hva skjer hvis jeg mister telefonen?</summary>
@@ -61,7 +61,7 @@
     <h2>Import</h2>
     <details>
       <summary>Kan jeg ta med historikken fra en annen babyapp?</summary>
-      <p>Ja. Eksporter dataene som en CSV-fil i den andre appen (vanligvis under Innstillinger eller Eksport), gå til Innstillinger → Importer fra en annen app og velg filen. Får du en zip-fil, pakk den ut først. Importsiden viser hvordan du eksporterer fra appene vi støtter. Helseopplysninger i filen, som vekt, temperatur eller medisiner, utelates og telles bare, fordi Bamivella ikke lagrer slikt.</p>
+      <p>Ja. Eksporter dataene som en CSV-fil i den andre appen (vanligvis under Innstillinger eller Eksport), gå til Innstillinger → Importer fra en annen app og velg filen. Får du en zip-fil, pakk den ut først. Importsiden viser hvordan du eksporterer fra appene vi støtter. Vekt, lengde, temperatur, medisin, vaksiner og pumping kommer inn under Helse bare hvis du har slått på Helse på den telefonen; ellers utelates de og telles bare. Symptomer, legenotater og detaljer om avføring utelates alltid.</p>
     </details>
     <details>
       <summary>Erstatter importen det jeg har?</summary>
@@ -101,9 +101,25 @@
       <summary>Hvem har skrevet veiledningene i appen?</summary>
       <p>Svangerskapssidene, matideene, oppskriftene, aktivitetene, søvntipsene og sjekklistene er skrevet med hjelp av KI og sammenlignet med offentlige råd fra helsemyndigheter som Helsenorge, WHO, NHS og AAP. De er ikke kontrollert av helsepersonell og er generell informasjon, ikke medisinske råd; det står under hver veiledning. Er du bekymret, kontakt helsestasjonen, jordmor eller lege. Se også <a href="../vilkar/#veiledninger">vilkårene</a>.</p>
     </details>
+    <details id="health">
+      <summary>Kan jeg logge vekt, temperatur eller medisin?</summary>
+      <p>Ja, under Helse, som kommer når babyen er født (Mer → Helse). Der kan du føre vekt, lengde og hodeomkrets med vekstkurve, temperaturer, medisin du gir, vaksiner og pumping. Fordi dette er helseopplysninger, spør Bamivella først: ingenting lagres der før du trykker «Jeg samtykker, slå på Helse» på telefonen. Hver telefon spør for seg.</p>
+    </details>
     <details>
-      <summary>Hvorfor kan jeg ikke logge vekt, temperatur eller medisin?</summary>
-      <p>Det er med vilje. Bamivella er en familielogg, ikke en helsejournal, og lagrer ikke helseopplysninger. Det tar helsestasjonen og legen seg av. Er du bekymret for babyen eller svangerskapet, kontakt jordmor, helsestasjonen eller lege.</p>
+      <summary>Hvem kan se helsenotatene mine?</summary>
+      <p>Du, og dem i familien hvis du deler med dem. Helsenotatene er ende-til-ende-kryptert som resten av loggen, så serveren vår kan ikke lese dem. De brukes aldri til reklame og sendes aldri til Google eller noen andre, og helsesidene viser ingen reklame. Se <a href="../personvern/#health">personvernerklæringen</a>.</p>
+    </details>
+    <details>
+      <summary>Hvorfor sier ikke Bamivella om et tall er normalt?</summary>
+      <p>Det er med vilje. Bamivella tar vare på tallene du skriver, og sier aldri om de er gode eller dårlige, foreslår ingen doser og ingen vaksineplan. Vekstkurven viser barnets egne målinger over WHOs vekststandarder uten å oppgi persentil. Helsestasjonen, jordmor eller legen kjenner barnet ditt og kan si hva tallene betyr. Følg alltid pakningsvedlegget, apoteket eller legen når det gjelder medisin. Er du bekymret, kontakt helsetjenesten, eller ring 113 hvis det haster.</p>
+    </details>
+    <details>
+      <summary>Hvordan sletter jeg helsenotater eller slår av Helse?</summary>
+      <p>Helse → Om helse i Bamivella. «Slett alle helseregistreringer» fjerner dem fra alle telefonene i familien. «Slå av Helse på denne telefonen» skjuler Helse og lagrer ikke noe nytt der; notater som allerede er delt, blir hos familien til noen sletter dem. Serveren kan ikke se hvilke krypterte oppføringer som er helsenotater, så tidligere krypterte kopier blir liggende der, uleselige, til en forelder sletter den delte familien under Familie → Delingsinnstillinger.</p>
+    </details>
+    <details>
+      <summary>Hvor kommer vekstkurven fra?</summary>
+      <p>Feltene er WHOs vekststandarder (WHO Child Growth Standards, 2006) fra WHOs R-pakke anthro, som er lisensiert under GNU GPL v3. Appen laster dem ned fra <a href="../../data/who-growth/" hreflang="en" lang="en">dette nettstedet</a>, der dataene og lisensen er publisert, og lagrer dem på telefonen. Uten nett viser kurven bare barnets egne punkter. Ikke laget eller godkjent av Verdens helseorganisasjon.</p>
     </details>
     <details>
       <summary>Hvordan beregnes neste lur?</summary>

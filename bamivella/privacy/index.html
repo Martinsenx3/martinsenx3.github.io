@@ -40,7 +40,7 @@
         <li><a href="#providers">Service providers and international transfers</a></li>
         <li><a href="#retention">How long data is kept</a></li>
         <li><a href="#never">What we never do</a></li>
-        <li><a href="#health">No health data</a></li>
+        <li><a href="#health">Health notes</a></li>
         <li><a href="#children">Children</a></li>
         <li><a href="#control">Deleting, exporting and your rights</a></li>
         <li><a href="#us">United States</a></li>
@@ -59,7 +59,8 @@
       <li>The free version shows non-personalised ads from Google AdMob on a few calm screens, never while you log, at night or during a pregnancy. Google receives the technical data any ad request contains, such as the device model and IP address, but nothing from your family log (section 5). Bamivella Pro removes the ads for the whole family.</li>
       <li>Everything you enter is stored on your device. Pregnancy details, diary photos and the names you swipe away never leave it. Memory photos leave it only if you choose to share them with your family, end-to-end encrypted.</li>
       <li>Family sharing is optional. Shared data is end-to-end encrypted on your phone with a key only your family has. Our server, run by Render in Frankfurt, Germany, stores ciphertext it cannot read.</li>
-      <li>We never sell your data, nothing from your family log goes to advertisers, and we collect no health data.</li>
+      <li>Health notes (growth, temperature, medicine, vaccines, pumping) are kept only if you agree on your phone, are end-to-end encrypted like the rest of the log, and are never used for ads (section 11).</li>
+      <li>We never sell your data, and nothing from your family log goes to advertisers.</li>
       <li>You can delete everything on your device, and a parent can delete the shared family from the server, at any time.</li>
     </ul>
 
@@ -73,6 +74,7 @@
     <ul>
       <li>the names you use in the app, your child's name or nickname and birth date</li>
       <li>the baby log: feeds (side, time, bottle amount), sleep, diapers (wet or dirty only), bath, tummy time, walks, play, reading and notes</li>
+      <li>health notes, only if you turn Health on: your child's weight, length and head circumference, temperatures, medicine given, vaccines and pumping (section 11)</li>
       <li>memories, first tastes, meal plans, activities, routines, calendar, tasks and lists</li>
       <li>the pregnancy profile: due date, appointments, checklists and diary</li>
       <li>the baby-name feature (Name Night): every name you like, love or swipe away, your filters and your ranking</li>
@@ -86,7 +88,7 @@
     <p>Like other app data, the app's data can be part of your device's own backup (for example iCloud Backup, Google backup or a backup to your computer), which you and your platform provider control.</p>
 
     <h2 id="sharing">4. Family sharing (end-to-end encrypted)</h2>
-    <p>Sharing is optional and only starts when you create a family or join one with an invite code. The shared parts of the family log (children, baby log, memories, food, calendar, tasks, lists, routines, the names you have added yourselves and the final name choice) are encrypted on your phone with the family key before they are sent. Only the devices in your family have that key. Our server at <code>bamivella-sync.onrender.com</code> stores and passes on:</p>
+    <p>Sharing is optional and only starts when you create a family or join one with an invite code. The shared parts of the family log (children, baby log, health notes if you keep them, memories, food, calendar, tasks, lists, routines, the names you have added yourselves and the final name choice) are encrypted on your phone with the family key before they are sent. Only the devices in your family have that key. Our server at <code>bamivella-sync.onrender.com</code> stores and passes on:</p>
     <div class="table-scroll">
       <table>
         <thead><tr><th>What</th><th>What the server can see</th></tr></thead>
@@ -107,7 +109,7 @@
     <h2 id="ads">5. Ads and Bamivella Pro</h2>
     <p>Every feature of Bamivella is free. The free version shows ads; Bamivella Pro, a paid subscription, removes them for the whole family.</p>
     <h3>Where ads appear</h3>
-    <p>A small banner, marked as an ad, at the bottom of a few calm screens: history, trends, memories, activities, the food list and More. Never while you log or in timers, never in night mode or between 22:00 and 06:00 local time, never in widgets, on the Apple Watch, in Siri, when you share or invite, or in Name Night, and never during a pregnancy or before your baby is born. The web version and this website show no ads.</p>
+    <p>A small banner, marked as an ad, at the bottom of a few calm screens: history, trends, memories, activities, the food list and More. Never while you log or in timers, never in night mode or between 22:00 and 06:00 local time, never in widgets, on the Apple Watch, in Siri, when you share or invite, in Name Night or on Health screens, and never during a pregnancy or before your baby is born. The web version and this website show no ads.</p>
     <h3>Who provides the ads, and what they receive</h3>
     <p>The ads come from Google AdMob, through the Google Mobile Ads SDK in the app. We only request non-personalised ads, which Google chooses from the context (such as the app and the approximate location) rather than from a profile of you. The app never asks to track you (no App Tracking Transparency prompt on iPhone), never reads the advertising identifier (IDFA on iPhone; on Android the app has no permission to read the advertising ID), and sends nothing from your family log with an ad request: no names, no ages, no screen names and no keywords.</p>
     <p>To show and count an ad, the SDK sends Google what every ad request contains: the app and its version, the device model, operating system and language, the IP address and an approximate location Google derives from it, which ads were shown and how you interacted with them (such as taps), and technical data about how the SDK performs (such as crashes and load times). The SDK also uses an identifier limited to the app or its developer (for example the app set ID on Android); it never gets the advertising identifier from Bamivella. Google uses this information to deliver ads, limit how often the same ad is shown, measure and analyse ads, and prevent fraud. We check this description against Google's published disclosures whenever we update the ads SDK (last checked December 2026: Google Mobile Ads SDK 13.13 for iOS and 25.5 for Android).</p>
@@ -131,13 +133,14 @@
           <tr><td>Keeping the service safe and stopping abuse</td><td>IP address in memory, request metadata</td><td>Legitimate interests, article 6(1)(f): a secure service for all families</td></tr>
           <tr><td>Answering your emails</td><td>Section 6</td><td>Legitimate interests, article 6(1)(f), or steps you ask for before a contract, article 6(1)(b)</td></tr>
           <tr><td>Showing ads in the free version</td><td>Section 5. Google collects this data through its SDK in the app. We are jointly responsible with Google only for that collection and transmission in the app (as the EU Court of Justice held for embedded third-party tools in Fashion ID, C-40/17); Google alone is responsible for what it does with the data afterwards</td><td>Where you consent in Google's consent message: your consent, article 6(1)(a), which also covers storing and reading information on your device (in Norway ekomloven § 3-15). Where consent is not required, or you decline and Google shows limited ads: legitimate interests, article 6(1)(f), in funding a free app with ads that are not personalised and receive nothing from your family log</td></tr>
+          <tr><td>Storing and passing on your health notes for family sharing</td><td>Section 11: health notes, which our server holds only as ciphertext</td><td>Your explicit consent, article 9(2)(a) with article 6(1)(a), given on your phone before the first note. You can withdraw it at any time (section 11); that does not affect what was done before</td></tr>
           <tr><td>Bamivella Pro</td><td>Section 5: the encrypted Pro record in the family log</td><td>Performance of a contract with you, article 6(1)(b)</td></tr>
           <tr><td>Running this website</td><td>Section 18. We receive no data about visitors; the host, GitHub, keeps its own security logs</td><td>Legitimate interests, article 6(1)(f): publishing information about the app</td></tr>
           <tr><td>Complying with the law, for example accounting or a lawful request</td><td>Only what the law requires</td><td>Legal obligation, article 6(1)(c)</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Apart from the consent for ads where the law requires it (section 5), we do not rely on consent, and we process no special categories of personal data (article 9), such as health data (section 11). Where our basis is legitimate interests, you may object (section 13).</p>
+    <p>Apart from the consent for ads where the law requires it (section 5) and your explicit consent to health notes (section 11), we do not rely on consent. Health notes are the only special category of personal data (article 9) in the app, and we hold them only as ciphertext we cannot read. Where our basis is legitimate interests, you may object (section 13).</p>
 
     <h2 id="providers">8. Service providers and international transfers</h2>
     <p>We use these providers as data processors. They may only process data on our instructions.</p>
@@ -164,6 +167,7 @@
           <tr><td>Everything on your device</td><td>Until you delete it in the app or delete the app.</td></tr>
           <tr><td>The shared family (section 4)</td><td>Until a parent deletes it in the app, or the last member leaves. A family nobody has used for 730 days (two years) is deleted automatically. The data stays on the family's devices.</td></tr>
           <tr><td>Shared memory photos</td><td>Until the photo or its memory is deleted, the person who shared it removes it from the server, or the family is deleted (including the automatic deletion after 730 days unused).</td></tr>
+          <tr><td>Health notes</td><td>On the family's devices until someone deletes them ("Delete all health entries" removes them from every device in the family). Our server cannot tell which encrypted items are health notes, so earlier encrypted copies stay on it, unreadable, until the shared family is deleted.</td></tr>
           <tr><td>A removed member</td><td>The member record is deleted at once, and the family gets a new key.</td></tr>
           <tr><td>Invitations</td><td>The encrypted package is deleted when used, or after 72 hours at the latest; the remaining record a week later.</td></tr>
           <tr><td>IP addresses</td><td>In memory only, for at most one hour. Render's server logs: 7 days.</td></tr>
@@ -186,19 +190,30 @@
       <li>No automated decisions about you.</li>
     </ul>
 
-    <h2 id="health">11. No health data</h2>
-    <p>Bamivella deliberately does not store weight, length, temperature, medicines, symptoms, stool observations, allergic reactions, pumping or kick and contraction counts, and it gives no medical advice or diagnoses. When you import a log from another baby tracker, such entries are left out and only counted. Pregnancy details are kept on your device only (section 3) and are never sent to us, not even encrypted. We therefore process no data concerning health in the sense of GDPR article 9. Some US state laws define consumer health data more broadly, for example to include a child's feeds or sleep; what our server holds of that is only ciphertext we cannot read, kept to provide the family sharing you asked for (see our <a href="../health-data/">Consumer Health Data Privacy Policy</a>).</p>
-    <p>Ads are never shown during a pregnancy or before a baby is born. An ad request tells Google which app it comes from, so Google can see that the device has Bamivella, an app for families with young children; it receives nothing about a pregnancy, your child or your log. We ask Google for non-personalised ads only and use no other ad networks, and Google does not allow ads to be personalised on health.</p>
+    <h2 id="health">11. Health notes</h2>
+    <p>Once a child is born, the Health section lets you keep your child's weight, length and head circumference, temperatures, medicine you give, vaccines and pumping. This is health information, so <strong>nothing is saved there until you agree on your phone</strong> by tapping "I agree, turn on health". That is your explicit consent under GDPR article 9(2)(a). Before you agree, the app tells you what is kept, that it goes only to your family and end-to-end encrypted, that it is never used for ads or sent to Google or anyone else, and how to withdraw. Each phone asks separately, and "Not now" changes nothing else in the app.</p>
+    <ul>
+      <li><strong>Where it is kept:</strong> on your device and, if you share with your family, on their devices. Health notes reach every device in the family; a device where Health has not been turned on stores them without showing them. Our server only passes them on and stores them as ciphertext that we cannot read, like the rest of the log (section 4).</li>
+      <li><strong>What it is used for:</strong> only to show your notes to you and your family. Never for ads, analytics or research, never sold, and never sent with an ad request. Health screens show no ads.</li>
+      <li><strong>No judgement:</strong> Bamivella shows the numbers you write and never says whether they are good or bad, suggests doses or proposes a vaccine schedule. The growth chart shows your child's own measurements over the WHO Child Growth Standards without naming a percentile. The temperature card shows a fixed safety note based on public health advice (when to contact a doctor).</li>
+      <li><strong>Withdrawing and deleting:</strong> under Health → About health in Bamivella, "Turn health off on this phone" withdraws your consent (Health is hidden and nothing new is saved there), and "Delete all health entries" removes them from every device in the family. Our server cannot tell which encrypted items are health notes, so earlier encrypted copies stay on it, unreadable, until a parent deletes the shared family (section 13).</li>
+      <li><strong>Import:</strong> when you import a log from another baby tracker, growth, temperature, medicine, vaccine and pumping entries are brought into Health only if you have turned Health on on that phone; otherwise they are left out and only counted. Symptoms, doctor notes and stool details are always left out.</li>
+      <li><strong>The growth chart's reference data</strong> (the WHO Child Growth Standards, from WHO's anthro package, licensed under the GNU GPL v3) is not built into the app. The app downloads it from this website about once a month and keeps it on your device. The request contains nothing about you or your child; GitHub, which hosts this website, sees the IP address as it does for any visit (section 18).</li>
+    </ul>
+    <p>Bamivella does not record symptoms, diagnoses, stool observations, allergic reactions, mood, or kick and contraction counts, and it gives no medical advice. Pregnancy details are kept on your device only (section 3) and are never sent to us, not even encrypted.</p>
+    <p>We cannot read what our server holds, and it may not even be personal data for us. We treat it as health data all the same: we store encrypted health notes only with your explicit consent and only to provide the family sharing you asked for. Some US state laws define consumer health data broadly, for example to include a child's feeds or sleep; see our <a href="../health-data/">Consumer Health Data Privacy Policy</a>.</p>
+    <p>Ads are never shown during a pregnancy, before a baby is born or on Health screens. An ad request tells Google which app it comes from, so Google can see that the device has Bamivella, an app for families with young children; it receives nothing about a pregnancy, your child, your health notes or your log. We ask Google for non-personalised ads only and use no other ad networks, and Google does not allow ads to be personalised on health.</p>
     <p><strong>The guides in the app</strong> (pregnancy weeks, food ideas, recipes, activities, sleep tips and checklists) are general information that comes with the app and uses none of your data. We wrote them with the help of AI and compared them with public advice from health services such as the WHO, the NHS, the AAP and Helsenorge, but they have not been checked by health professionals and are not medical advice. Each guide says so, and our <a href="../terms/#guides">terms of use</a> explain it.</p>
     <p>If you are worried about your baby or your pregnancy, contact your midwife, health visitor or doctor.</p>
 
     <h2 id="children">12. Children</h2>
-    <p>Bamivella is made for parents and other adults who care for a child. It is not directed at children, and children should not use it themselves. We do not knowingly collect personal information from children (in the United States: from children under 13). Ads in the free version are limited to content suitable for all ages. The information about a child (name, birth date, routines and memories) is entered by the family, stays on the family's devices, and is only shared end-to-end encrypted with the people the family invites. We cannot read it. If you believe a child has used the app and contacted us, write to us and we will delete what we have.</p>
+    <p>Bamivella is made for parents and other adults who care for a child. It is not directed at children, and children should not use it themselves. We do not knowingly collect personal information from children (in the United States: from children under 13). Ads in the free version are limited to content suitable for all ages. The information about a child (name, birth date, routines, memories and, if you turn Health on, health notes) is entered by the family, stays on the family's devices, and is only shared end-to-end encrypted with the people the family invites. We cannot read it. If you believe a child has used the app and contacted us, write to us and we will delete what we have.</p>
 
     <h2 id="control">13. Deleting, exporting and your rights</h2>
     <p><strong>In the app, at any time and without asking us:</strong></p>
     <ul>
       <li><strong>Delete everything on this device:</strong> Settings → Delete everything on this device. Deleting the app also deletes its data.</li>
+      <li><strong>Health notes:</strong> Health → About health in Bamivella → "Delete all health entries", or "Turn health off on this phone" to withdraw your consent (section 11).</li>
       <li><strong>Shared data:</strong> leave the family, or as a parent remove members or delete the shared family from the server (Family → Sharing settings). Deleting the family removes everything about it from our server at once (and from backups when they expire, section 9).</li>
       <li><strong>Export:</strong> the care log as a spreadsheet (CSV) or a full backup file (Settings → Export and backup). The files are made on your device and only go where you save or share them. They are not encrypted, so keep them private.</li>
     </ul>
@@ -216,13 +231,13 @@
           <tr><td>Identifiers</td><td>Yes, only with family sharing or if you email us</td><td>A random member id and, when you connect, your IP address (in memory, at most one hour). Your email address if you write to us. Source: your device or you. Purpose: providing sharing, security, support. Disclosed only to the service providers in section 8. In the free version, Google receives the IP address and device information directly from the app for ads (section 5); we do not receive them.</td></tr>
           <tr><td>Internet or network activity</td><td>Yes, only with family sharing</td><td>Request times and sizes (section 4).</td></tr>
           <tr><td>Commercial information, biometrics, geolocation, audio or visual data, professional or education information, inferences</td><td>No</td><td>–</td></tr>
-          <tr><td>Sensitive personal information, including health and pregnancy data</td><td>No</td><td>Pregnancy data stays on your device. Shared family content is end-to-end encrypted and unreadable to us.</td></tr>
+          <tr><td>Sensitive personal information, including health and pregnancy data</td><td>Not in readable form</td><td>Pregnancy data stays on your device. Health notes are kept only with your consent and, like all shared family content, reach our server only end-to-end encrypted and unreadable to us. We never use or disclose them to infer anything about you.</td></tr>
         </tbody>
       </table>
     </div>
     <p>California, Colorado, Connecticut, Virginia, Texas, Oregon and other US states give you rights to know, access, correct, delete and port your personal information, and to opt out of sale, targeted advertising and profiling (which we do not do). Use them as described in section 13. If we refuse a request, you can appeal by replying to our answer with "Appeal"; we respond within 60 days, and if you are not satisfied you can contact your state attorney general. We honour these rights for all users in the United States, whether or not a particular state law applies to us.</p>
     <h3>Consumer health data</h3>
-    <p>Washington's My Health My Data Act, Nevada's consumer health data law (SB 370) and Connecticut's rules on consumer health data protect information about health, including pregnancy. Bamivella does not read, share or sell consumer health data; see our separate <a href="../health-data/">Consumer Health Data Privacy Policy</a> for the encrypted family log.</p>
+    <p>Washington's My Health My Data Act, Nevada's consumer health data law (SB 370) and Connecticut's rules on consumer health data protect information about health, including pregnancy. Bamivella keeps health notes only with your consent, end-to-end encrypted, and does not read, share or sell consumer health data; see our separate <a href="../health-data/">Consumer Health Data Privacy Policy</a>.</p>
     <h3>Children (COPPA)</h3>
     <p>Bamivella is for parents and is not directed at children under 13 (section 12).</p>
 
@@ -244,7 +259,7 @@
     <p>Shared data is encrypted on your device with a 256-bit family key using the open-source TweetNaCl library. Each device has its own secret; the server only stores a hash of it. When a member is removed, the family key is replaced. Invite codes are protected with scrypt and used once. All connections use HTTPS. On your own device, the data is protected by your device lock, so use a passcode. If a breach affected personal data we hold, we would notify the authorities and, where required, you.</p>
 
     <h2 id="website">18. This website</h2>
-    <p>This website sets no cookies, runs no analytics and loads no fonts, scripts or images from other sites. The pages that open invite and due-date links read the code after the <code>#</code> in your browser only; it is never sent to the server. The website is hosted on GitHub Pages by GitHub, Inc. in the United States. GitHub logs and stores the IP address of every visitor for security purposes, under its own <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a> (see also <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages: data collection</a>). We have no access to these logs and receive no statistics about visitors.</p>
+    <p>This website sets no cookies, runs no analytics and loads no fonts, scripts or images from other sites. The pages that open invite and due-date links read the code after the <code>#</code> in your browser only; it is never sent to the server. The app downloads the growth chart's reference data from this website (section 11); that request contains nothing about you or your child. The website is hosted on GitHub Pages by GitHub, Inc. in the United States. GitHub logs and stores the IP address of every visitor for security purposes, under its own <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a> (see also <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages: data collection</a>). We have no access to these logs and receive no statistics about visitors.</p>
 
     <h2 id="changes">19. Changes and contact</h2>
     <p>If we change how the app handles data, we update this page and the date above, and describe important changes in the app's release notes before they take effect.</p>

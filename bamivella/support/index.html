@@ -47,7 +47,7 @@
     <h2>Export and backup</h2>
     <details>
       <summary>How do I back up my data?</summary>
-      <p>Settings → Export and backup → Save a full backup. You get one file with children, the care log, memories, food, calendar, tasks, lists, routines and names. You can include the pregnancy profile if you want. Photos are not included; they stay in your photo library. Keep the file somewhere private: it is not encrypted.</p>
+      <p>Settings → Export and backup → Save a full backup. You get one file with children, the care log, health notes, memories, food, calendar, tasks, lists, routines and names. You can include the pregnancy profile if you want. Photos are not included; they stay in your photo library. Keep the file somewhere private: it is not encrypted.</p>
     </details>
     <details>
       <summary>What happens if I lose my phone?</summary>
@@ -61,7 +61,7 @@
     <h2>Import</h2>
     <details>
       <summary>Can I bring my history from another baby tracker?</summary>
-      <p>Yes. Export your data as a CSV file in the other app (usually under Settings or Export), then go to Settings → Import from another app and pick the file. If you get a zip file, unzip it first. The import screen shows how to export from the apps we support. Health data in the file, such as weight, temperature or medicines, is left out and only counted, because Bamivella does not store it.</p>
+      <p>Yes. Export your data as a CSV file in the other app (usually under Settings or Export), then go to Settings → Import from another app and pick the file. If you get a zip file, unzip it first. The import screen shows how to export from the apps we support. Weight, length, temperature, medicine, vaccines and pumping are brought into Health only if you have turned Health on on that phone; otherwise they are left out and only counted. Symptoms, doctor notes and stool details are always left out.</p>
     </details>
     <details>
       <summary>Does importing replace what I have?</summary>
@@ -101,9 +101,25 @@
       <summary>Who writes the guides in the app?</summary>
       <p>The pregnancy pages, food ideas, recipes, activities, sleep tips and checklists were written with the help of AI and compared with public advice from health services such as the WHO, the NHS, the AAP and Helsenorge. They have not been checked by health professionals and are general information, not medical advice; each guide says so. If you are worried, contact your health visitor, midwife or doctor. See also our <a href="../terms/#guides">terms of use</a>.</p>
     </details>
+    <details id="health">
+      <summary>Can I log weight, temperature or medicine?</summary>
+      <p>Yes, under Health, which appears once your baby is born (More → Health). You can keep weight, length and head circumference with a growth chart, temperatures, medicine you give, vaccines and pumping. Because this is health information, Bamivella asks first: nothing is saved there until you tap "I agree, turn on health" on your phone. Each phone asks separately.</p>
+    </details>
     <details>
-      <summary>Why can't I log weight, temperature or medicine?</summary>
-      <p>On purpose. Bamivella is a family log, not a health record, and does not store health details. Your health centre or doctor keeps those. If you are worried about your baby or your pregnancy, contact your midwife, health visitor or doctor.</p>
+      <summary>Who can see my health notes?</summary>
+      <p>You, and the people in your family if you share with them. Health notes are end-to-end encrypted like the rest of the log, so our server cannot read them. They are never used for ads and never sent to Google or anyone else, and Health screens show no ads. See the <a href="../privacy/#health">privacy policy</a>.</p>
+    </details>
+    <details>
+      <summary>Why doesn't Bamivella tell me whether a number is normal?</summary>
+      <p>On purpose. Bamivella keeps the numbers you write and never says whether they are good or bad, suggests doses or proposes a vaccine schedule. The growth chart shows your child's own measurements over the WHO growth standards without naming a percentile. Your health visitor, midwife or doctor knows your child and can tell you what the numbers mean. For medicine, always follow the label, the pharmacy or your doctor. If you are worried, contact your health service, or the emergency number if it is urgent.</p>
+    </details>
+    <details>
+      <summary>How do I delete health notes or turn Health off?</summary>
+      <p>Health → About health in Bamivella. "Delete all health entries" removes them from every phone in your family. "Turn health off on this phone" hides Health and saves nothing new there; notes already shared stay with your family until someone deletes them. Our server cannot tell which encrypted items are health notes, so earlier encrypted copies stay on it, unreadable, until a parent deletes the shared family under Family → Sharing settings.</p>
+    </details>
+    <details>
+      <summary>Where does the growth chart come from?</summary>
+      <p>The bands are the WHO Child Growth Standards (2006), from WHO's anthro package, which is licensed under the GNU GPL v3. The app downloads them from <a href="../data/who-growth/">this website</a>, where the data and its licence are published, and keeps them on your phone. Without an internet connection the chart shows your child's own points only. Not created or endorsed by the World Health Organization.</p>
     </details>
     <details>
       <summary>How is the next nap estimated?</summary>

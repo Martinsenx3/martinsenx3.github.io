@@ -149,6 +149,7 @@
     (function () {
       var STRINGS = {
         nb: {
+          title: 'GolfAmigos – gratis scorekort for golf',
           tagline: 'Gratis scorekort for golf',
           getTitle: 'Last ned GolfAmigos gratis',
           getBody: 'Hele gjengen på én telefon. Ingen konto og ingen abonnement.',
@@ -163,18 +164,19 @@
           openChallenge: 'Åpne utfordringen i appen',
           courseLabel: 'Bane',
           courseTitle: function (name) { return 'Legg til ' + name; },
-          courseBody: function (city, holes) { return (city ? city + ' · ' : '') + holes + ' hull med par, indeks og slope, klar til å spille.'; },
+          courseBody: function (city, holes, rated) { return (city ? city + ' · ' : '') + holes + ' hull med par' + (rated ? ', indeks og slope' : '') + ', klar til å spille.'; },
           openCourse: 'Legg til banen i appen',
           haveApp: 'Har du ikke appen? Last den ned gratis',
           afterInstall: 'Når appen er installert: kom tilbake hit og trykk på den grønne knappen.',
           tripLabel: 'Golftur',
           tripStatus: function (scoring, rounds, finished) { return (scoring === 'n' ? 'Netto slag' : 'Stableford-poeng') + ' · ' + (finished ? 'ferdig' : rounds + (rounds === 1 ? ' runde' : ' runder')); },
           tripPlayer: 'Spiller',
-          tripRound: 'R',
+          tripRound: function (n) { return 'R' + n; },
           tripTotal: function (scoring) { return scoring === 'n' ? 'Netto' : 'Poeng'; },
           tripGet: 'Vil dere føre neste tur? Last ned GolfAmigos gratis'
         },
         sv: {
+          title: 'GolfAmigos – gratis scorekort för golf',
           tagline: 'Gratis scorekort för golf',
           getTitle: 'Ladda ner GolfAmigos gratis',
           getBody: 'Hela gänget på en telefon. Inget konto och ingen prenumeration.',
@@ -189,18 +191,19 @@
           openChallenge: 'Öppna utmaningen i appen',
           courseLabel: 'Bana',
           courseTitle: function (name) { return 'Lägg till ' + name; },
-          courseBody: function (city, holes) { return (city ? city + ' · ' : '') + holes + ' hål med par, index och slope, redo att spela.'; },
+          courseBody: function (city, holes, rated) { return (city ? city + ' · ' : '') + holes + ' hål med par' + (rated ? ', index och slope' : '') + ', redo att spela.'; },
           openCourse: 'Lägg till banan i appen',
           haveApp: 'Har du inte appen? Ladda ner den gratis',
           afterInstall: 'När appen är installerad: kom tillbaka hit och tryck på den gröna knappen.',
           tripLabel: 'Golfresa',
           tripStatus: function (scoring, rounds, finished) { return (scoring === 'n' ? 'Nettoslag' : 'Poängbogey') + ' · ' + (finished ? 'klar' : rounds + (rounds === 1 ? ' runda' : ' rundor')); },
           tripPlayer: 'Spelare',
-          tripRound: 'R',
+          tripRound: function (n) { return 'R' + n; },
           tripTotal: function (scoring) { return scoring === 'n' ? 'Netto' : 'Poäng'; },
           tripGet: 'Vill ni föra nästa resa? Ladda ner GolfAmigos gratis'
         },
         da: {
+          title: 'GolfAmigos – gratis scorekort til golf',
           tagline: 'Gratis scorekort til golf',
           getTitle: 'Hent GolfAmigos gratis',
           getBody: 'Hele flokken på én telefon. Ingen konto og intet abonnement.',
@@ -215,18 +218,19 @@
           openChallenge: 'Åbn udfordringen i appen',
           courseLabel: 'Bane',
           courseTitle: function (name) { return 'Tilføj ' + name; },
-          courseBody: function (city, holes) { return (city ? city + ' · ' : '') + holes + ' huller med par, index og slope, klar til at spille.'; },
+          courseBody: function (city, holes, rated) { return (city ? city + ' · ' : '') + holes + ' huller med par' + (rated ? ', index og slope' : '') + ', klar til at spille.'; },
           openCourse: 'Tilføj banen i appen',
           haveApp: 'Har du ikke appen? Hent den gratis',
           afterInstall: 'Når appen er installeret: kom tilbage hertil og tryk på den grønne knap.',
           tripLabel: 'Golftur',
           tripStatus: function (scoring, rounds, finished) { return (scoring === 'n' ? 'Nettoslag' : 'Stableford-point') + ' · ' + (finished ? 'færdig' : rounds + (rounds === 1 ? ' runde' : ' runder')); },
           tripPlayer: 'Spiller',
-          tripRound: 'R',
+          tripRound: function (n) { return 'R' + n; },
           tripTotal: function (scoring) { return scoring === 'n' ? 'Netto' : 'Point'; },
           tripGet: 'Vil I føre næste tur? Hent GolfAmigos gratis'
         },
         en: {
+          title: 'GolfAmigos – free golf scorecard',
           tagline: 'Free golf scorecard',
           getTitle: 'Get GolfAmigos for free',
           getBody: 'The whole group on one phone. No account and no subscription.',
@@ -241,29 +245,288 @@
           openChallenge: 'Open the challenge in the app',
           courseLabel: 'Course',
           courseTitle: function (name) { return 'Add ' + name; },
-          courseBody: function (city, holes) { return (city ? city + ' · ' : '') + holes + ' holes with par, stroke index and slope, ready to play.'; },
+          courseBody: function (city, holes, rated) { return (city ? city + ' · ' : '') + holes + ' holes with par' + (rated ? ', stroke index and slope' : '') + ', ready to play.'; },
           openCourse: 'Add the course in the app',
           haveApp: "Don't have the app? Get it for free",
           afterInstall: 'Once the app is installed, come back here and tap the green button.',
           tripLabel: 'Golf trip',
           tripStatus: function (scoring, rounds, finished) { return (scoring === 'n' ? 'Net strokes' : 'Stableford points') + ' · ' + (finished ? 'finished' : rounds + (rounds === 1 ? ' round' : ' rounds')); },
           tripPlayer: 'Player',
-          tripRound: 'R',
+          tripRound: function (n) { return 'R' + n; },
           tripTotal: function (scoring) { return scoring === 'n' ? 'Net' : 'Points'; },
           tripGet: 'Scoring the next trip? Get GolfAmigos for free'
+        },
+        fi: {
+          title: 'GolfAmigos – ilmainen golfin tuloskortti',
+          tagline: 'Ilmainen golfin tuloskortti',
+          getTitle: 'Lataa GolfAmigos ilmaiseksi',
+          getBody: 'Koko porukka yhdellä puhelimella. Ei tiliä eikä tilausta.',
+          f1: 'Yksi napautus per reikä, myös ilman nettiä',
+          f2: 'Pistebogey, reikäpeli, skins ja scramble',
+          f3: 'Tasoitus ja tasoituslyönnit reiäittäin lasketaan puolestasi',
+          privacy: 'Tietosuoja',
+          help: 'Ohjeet',
+          challengeLabel: 'Haaste',
+          challengeTitle: function (from) { return from + ' haastaa sinut'; },
+          challengeBody: function (course, holes, date) { return 'lyöntiä kentällä ' + course + ' (' + holes + ' reikää' + (date ? ', ' + date : '') + '). Pystytkö parempaan? Pelaa kierrosta vastaan reikä reiältä.'; },
+          openChallenge: 'Avaa haaste sovelluksessa',
+          courseLabel: 'Kenttä',
+          courseTitle: function (name) { return 'Lisää ' + name; },
+          courseBody: function (city, holes, rated) { return (city ? city + ' · ' : '') + holes + ' reikää, mukana par' + (rated ? ', HCP-järjestys ja slope' : '') + '. Valmis pelattavaksi.'; },
+          openCourse: 'Lisää kenttä sovelluksessa',
+          haveApp: 'Eikö sinulla ole sovellusta? Lataa se ilmaiseksi',
+          afterInstall: 'Kun sovellus on asennettu, palaa tänne ja napauta vihreää painiketta.',
+          tripLabel: 'Golfmatka',
+          tripStatus: function (scoring, rounds, finished) { return (scoring === 'n' ? 'Nettolyönnit' : 'Pistebogey') + ' · ' + (finished ? 'päättynyt' : rounds + (rounds === 1 ? ' kierros' : ' kierrosta')); },
+          tripPlayer: 'Pelaaja',
+          tripRound: function (n) { return 'K' + n; },
+          tripTotal: function (scoring) { return scoring === 'n' ? 'Netto' : 'Pisteet'; },
+          tripGet: 'Kirjatkaa seuraava matka itse – lataa GolfAmigos ilmaiseksi'
+        },
+        de: {
+          title: 'GolfAmigos – kostenlose Golf-Scorekarte',
+          tagline: 'Kostenlose Golf-Scorekarte',
+          getTitle: 'Hol dir GolfAmigos gratis',
+          getBody: 'Die ganze Gruppe auf einem Handy. Kein Konto und kein Abo.',
+          f1: 'Ein Tipp pro Loch, auch offline',
+          f2: 'Stableford, Lochspiel, Skins und Scramble',
+          f3: 'Handicap und Vorgabeschläge pro Loch werden für dich berechnet',
+          privacy: 'Datenschutz',
+          help: 'Hilfe',
+          challengeLabel: 'Challenge',
+          challengeTitle: function (from) { return from + ' fordert dich heraus'; },
+          challengeBody: function (course, holes, date) { return 'Schläge auf dem Platz ' + course + ' (' + holes + ' Löcher' + (date ? ', ' + date : '') + '). Kannst du das schlagen? Spiel Loch für Loch gegen diese Runde.'; },
+          openChallenge: 'Challenge in der App öffnen',
+          courseLabel: 'Platz',
+          courseTitle: function (name) { return name + ' hinzufügen'; },
+          courseBody: function (city, holes, rated) { return (city ? city + ' · ' : '') + holes + ' Löcher mit Par' + (rated ? ', Stroke Index und Slope' : '') + ', bereit zum Spielen.'; },
+          openCourse: 'Platz in der App hinzufügen',
+          haveApp: 'Noch keine App? Hol sie dir gratis',
+          afterInstall: 'Wenn die App installiert ist: Komm hierher zurück und tippe auf den grünen Button.',
+          tripLabel: 'Golfreise',
+          tripStatus: function (scoring, rounds, finished) { return (scoring === 'n' ? 'Netto-Schläge' : 'Stableford-Punkte') + ' · ' + (finished ? 'beendet' : rounds + (rounds === 1 ? ' Runde' : ' Runden')); },
+          tripPlayer: 'Spieler',
+          tripRound: function (n) { return 'R' + n; },
+          tripTotal: function (scoring) { return scoring === 'n' ? 'Netto' : 'Punkte'; },
+          tripGet: 'Die nächste Reise selbst zählen? Hol dir GolfAmigos gratis'
+        },
+        fr: {
+          title: 'GolfAmigos – carte de score golf gratuite',
+          tagline: 'Carte de score golf gratuite',
+          getTitle: 'Télécharge GolfAmigos gratuitement',
+          getBody: 'Tout le groupe sur un seul téléphone. Sans compte ni abonnement.',
+          f1: 'Un geste par trou, même hors ligne',
+          f2: 'Stableford, match play, skins et scramble',
+          f3: 'Handicap et coups reçus par trou calculés pour toi',
+          privacy: 'Confidentialité',
+          help: 'Aide',
+          challengeLabel: 'Défi',
+          challengeTitle: function (from) { return from + ' te lance un défi'; },
+          challengeBody: function (course, holes, date) { return 'coups sur le parcours ' + course + ' (' + holes + ' trous' + (date ? ', ' + date : '') + '). Tu crois pouvoir faire mieux ? Joue contre cette partie, trou par trou.'; },
+          openChallenge: 'Ouvrir le défi dans l’app',
+          courseLabel: 'Parcours',
+          courseTitle: function (name) { return 'Ajouter ' + name; },
+          courseBody: function (city, holes, rated) { return (city ? city + ' · ' : '') + holes + ' trous avec le par' + (rated ? ', le handicap des trous et le slope' : '') + ', prêts à jouer.'; },
+          openCourse: 'Ajouter le parcours dans l’app',
+          haveApp: 'Pas encore l’app ? Télécharge-la gratuitement',
+          afterInstall: 'Une fois l’app installée, reviens ici et touche le bouton vert.',
+          tripLabel: 'Voyage golf',
+          tripStatus: function (scoring, rounds, finished) { return (scoring === 'n' ? 'Coups nets' : 'Points Stableford') + ' · ' + (finished ? 'terminé' : rounds + (rounds === 1 ? ' partie' : ' parties')); },
+          tripPlayer: 'Joueur',
+          tripRound: function (n) { return 'P' + n; },
+          tripTotal: function (scoring) { return scoring === 'n' ? 'Net' : 'Points'; },
+          tripGet: 'Pour le prochain voyage, télécharge GolfAmigos gratuitement'
+        },
+        es: {
+          title: 'GolfAmigos – tarjeta de golf gratis',
+          tagline: 'Tarjeta de golf gratis',
+          getTitle: 'Descarga GolfAmigos gratis',
+          getBody: 'Todo el grupo en un solo teléfono. Sin cuenta y sin suscripción.',
+          f1: 'Un toque por hoyo, también sin conexión',
+          f2: 'Stableford, match play, skins y scramble',
+          f3: 'La app calcula el hándicap y los golpes por hoyo',
+          privacy: 'Privacidad',
+          help: 'Ayuda',
+          challengeLabel: 'Reto',
+          challengeTitle: function (from) { return from + ' te reta'; },
+          challengeBody: function (course, holes, date) { return 'golpes en ' + course + ' (' + holes + ' hoyos' + (date ? ', ' + date : '') + '). ¿Crees que puedes superarlo? Juega contra esta ronda hoyo a hoyo.'; },
+          openChallenge: 'Abrir el reto en la app',
+          courseLabel: 'Campo',
+          courseTitle: function (name) { return 'Añadir ' + name; },
+          courseBody: function (city, holes, rated) { return (city ? city + ' · ' : '') + holes + ' hoyos con par' + (rated ? ', hándicap de cada hoyo y slope' : '') + ', listos para jugar.'; },
+          openCourse: 'Añadir el campo en la app',
+          haveApp: '¿No tienes la app? Descárgala gratis',
+          afterInstall: 'Cuando tengas la app instalada, vuelve aquí y toca el botón verde.',
+          tripLabel: 'Viaje de golf',
+          tripStatus: function (scoring, rounds, finished) { return (scoring === 'n' ? 'Golpes netos' : 'Puntos Stableford') + ' · ' + (finished ? 'terminado' : rounds + (rounds === 1 ? ' ronda' : ' rondas')); },
+          tripPlayer: 'Jugador',
+          tripRound: function (n) { return 'R' + n; },
+          tripTotal: function (scoring) { return scoring === 'n' ? 'Neto' : 'Puntos'; },
+          tripGet: 'Para el próximo viaje, descarga GolfAmigos gratis'
+        },
+        it: {
+          title: 'GolfAmigos – segnapunti golf gratuito',
+          tagline: 'Segnapunti golf gratuito',
+          getTitle: 'Scarica GolfAmigos gratis',
+          getBody: 'Tutto il gruppo su un solo telefono. Niente account e niente abbonamento.',
+          f1: 'Un tocco per buca, anche offline',
+          f2: 'Stableford, match play, skins e scramble',
+          f3: 'Handicap e colpi per buca calcolati per te',
+          privacy: 'Privacy',
+          help: 'Aiuto',
+          challengeLabel: 'Sfida',
+          challengeTitle: function (from) { return from + ' ti sfida'; },
+          challengeBody: function (course, holes, date) { return 'colpi sul campo ' + course + ' (' + holes + ' buche' + (date ? ', ' + date : '') + '). Pensi di riuscire a batterlo? Gioca contro questo giro buca per buca.'; },
+          openChallenge: 'Apri la sfida nell’app',
+          courseLabel: 'Campo',
+          courseTitle: function (name) { return 'Aggiungi ' + name; },
+          courseBody: function (city, holes, rated) { return (city ? city + ' · ' : '') + holes + ' buche con par' + (rated ? ', stroke index e slope' : '') + ', pronte da giocare.'; },
+          openCourse: 'Aggiungi il campo nell’app',
+          haveApp: 'Non hai l’app? Scaricala gratis',
+          afterInstall: 'Quando l’app è installata, torna qui e tocca il pulsante verde.',
+          tripLabel: 'Viaggio di golf',
+          tripStatus: function (scoring, rounds, finished) { return (scoring === 'n' ? 'Colpi netti' : 'Punti Stableford') + ' · ' + (finished ? 'concluso' : rounds + (rounds === 1 ? ' giro' : ' giri')); },
+          tripPlayer: 'Giocatore',
+          tripRound: function (n) { return 'G' + n; },
+          tripTotal: function (scoring) { return scoring === 'n' ? 'Netto' : 'Punti'; },
+          tripGet: 'Per il prossimo viaggio, scarica GolfAmigos gratis'
+        },
+        nl: {
+          title: 'GolfAmigos – gratis golfscorekaart',
+          tagline: 'Gratis golfscorekaart',
+          getTitle: 'Download GolfAmigos gratis',
+          getBody: 'De hele groep op één telefoon. Geen account en geen abonnement.',
+          f1: 'Eén tik per hole, ook offline',
+          f2: 'Stableford, matchplay, skins en scramble',
+          f3: 'Handicap en slagen per hole worden voor je berekend',
+          privacy: 'Privacy',
+          help: 'Hulp',
+          challengeLabel: 'Uitdaging',
+          challengeTitle: function (from) { return from + ' daagt je uit'; },
+          challengeBody: function (course, holes, date) { return 'slagen op ' + course + ' (' + holes + ' holes' + (date ? ', ' + date : '') + '). Denk je dat je dat kunt verslaan? Speel hole voor hole tegen deze ronde.'; },
+          openChallenge: 'Open de uitdaging in de app',
+          courseLabel: 'Baan',
+          courseTitle: function (name) { return name + ' toevoegen'; },
+          courseBody: function (city, holes, rated) { return (city ? city + ' · ' : '') + holes + ' holes met par' + (rated ? ', stroke index en slope' : '') + ', klaar om te spelen.'; },
+          openCourse: 'Baan toevoegen in de app',
+          haveApp: 'Heb je de app nog niet? Download hem gratis',
+          afterInstall: 'Is de app geïnstalleerd? Kom dan hier terug en tik op de groene knop.',
+          tripLabel: 'Golfreis',
+          tripStatus: function (scoring, rounds, finished) { return (scoring === 'n' ? 'Netto slagen' : 'Stablefordpunten') + ' · ' + (finished ? 'afgelopen' : rounds + (rounds === 1 ? ' ronde' : ' rondes')); },
+          tripPlayer: 'Speler',
+          tripRound: function (n) { return 'R' + n; },
+          tripTotal: function (scoring) { return scoring === 'n' ? 'Netto' : 'Punten'; },
+          tripGet: 'Volgende reis zelf de stand bijhouden? Download GolfAmigos gratis'
+        },
+        ja: {
+          title: 'GolfAmigos – 無料のゴルフスコアカード',
+          tagline: '無料のゴルフスコアカード',
+          getTitle: 'GolfAmigosを無料でダウンロード',
+          getBody: '仲間全員のスコアを1台のスマホで。アカウント不要、サブスクなし。',
+          f1: '1ホール1タップ、オフラインでもOK',
+          f2: 'ステーブルフォード、マッチプレー、スキンズ、スクランブル',
+          f3: 'ハンデとホールごとのハンデ打数を自動計算',
+          privacy: 'プライバシー',
+          help: 'ヘルプ',
+          challengeLabel: '挑戦状',
+          challengeTitle: function (from) { return from + 'さんからの挑戦状'; },
+          challengeBody: function (course, holes, date) { return '打（' + course + '・' + holes + 'ホール' + (date ? '・' + date : '') + '）。このスコアを超えられますか？ホールごとにこのラウンドと対戦できます。'; },
+          openChallenge: 'アプリで挑戦状を開く',
+          courseLabel: 'コース',
+          courseTitle: function (name) { return name + 'を追加'; },
+          courseBody: function (city, holes, rated) { return (city ? city + ' · ' : '') + holes + 'ホール、パー' + (rated ? '・HDCP・スロープ' : '') + '入り。すぐにプレーできます。'; },
+          openCourse: 'アプリにコースを追加',
+          haveApp: 'アプリをお持ちでない方は無料でダウンロード',
+          afterInstall: 'インストールしたら、このページに戻って緑のボタンをタップしてください。',
+          tripLabel: 'ゴルフ旅行',
+          tripStatus: function (scoring, rounds, finished) { return (scoring === 'n' ? 'ネットストローク' : 'ステーブルフォード') + ' · ' + (finished ? '終了' : rounds + 'ラウンド'); },
+          tripPlayer: 'プレーヤー',
+          tripRound: function (n) { return n + 'R'; },
+          tripTotal: function (scoring) { return scoring === 'n' ? 'ネット' : 'ポイント'; },
+          tripGet: '次のゴルフ旅行の記録に。GolfAmigosを無料でダウンロード'
+        },
+        ko: {
+          title: 'GolfAmigos – 무료 골프 스코어카드',
+          tagline: '무료 골프 스코어카드',
+          getTitle: 'GolfAmigos 무료 다운로드',
+          getBody: '폰 하나로 동반자 모두의 스코어를. 계정도 구독도 필요 없어요.',
+          f1: '홀마다 탭 한 번, 인터넷 없이도 OK',
+          f2: '스테이블포드, 매치 플레이, 스킨스, 스크램블',
+          f3: '핸디캡과 홀별 핸디 타수를 자동 계산',
+          privacy: '개인정보',
+          help: '도움말',
+          challengeLabel: '도전장',
+          challengeTitle: function (from) { return from + '의 도전장'; },
+          challengeBody: function (course, holes, date) { return '타 · ' + course + ' (' + holes + '홀' + (date ? ', ' + date : '') + '). 이길 수 있을까요? 이 라운드와 홀마다 겨뤄 보세요.'; },
+          openChallenge: '앱에서 도전장 열기',
+          courseLabel: '코스',
+          courseTitle: function (name) { return name + ' 추가'; },
+          courseBody: function (city, holes, rated) { return (city ? city + ' · ' : '') + holes + '홀, 파' + (rated ? '·SI·슬로프' : '') + ' 포함. 바로 플레이할 수 있어요.'; },
+          openCourse: '앱에 코스 추가',
+          haveApp: '앱이 없나요? 무료로 다운로드하세요',
+          afterInstall: '앱을 설치한 뒤 이 페이지로 돌아와 초록색 버튼을 누르세요.',
+          tripLabel: '골프 여행',
+          tripStatus: function (scoring, rounds, finished) { return (scoring === 'n' ? '네트 타수' : '스테이블포드 점수') + ' · ' + (finished ? '종료' : rounds + '라운드'); },
+          tripPlayer: '플레이어',
+          tripRound: function (n) { return n + 'R'; },
+          tripTotal: function (scoring) { return scoring === 'n' ? '네트' : '점수'; },
+          tripGet: '다음 골프 여행도 기록해 보세요. GolfAmigos 무료 다운로드'
+        },
+        'zh-Hant': {
+          title: 'GolfAmigos – 免費高爾夫計分卡',
+          tagline: '免費高爾夫計分卡',
+          getTitle: '免費下載 GolfAmigos',
+          getBody: '一支手機記下整組球友的分數。不用帳號，也不是訂閱制。',
+          f1: '每洞點一下，離線也能用',
+          f2: '史特伯福、比洞賽、Skins 和最佳球位賽',
+          f3: '自動算出差點和每洞讓桿',
+          privacy: '隱私權',
+          help: '說明',
+          challengeLabel: '挑戰',
+          challengeTitle: function (from) { return '來自' + from + '的挑戰'; },
+          challengeBody: function (course, holes, date) { return '桿（' + course + '，' + holes + ' 洞' + (date ? '，' + date : '') + '）。你打得贏嗎？和這一回合一洞一洞比賽。'; },
+          openChallenge: '在 App 中開啟挑戰',
+          courseLabel: '球場',
+          courseTitle: function (name) { return '加入' + name; },
+          courseBody: function (city, holes, rated) { return (city ? city + ' · ' : '') + holes + ' 洞，含標準桿' + (rated ? '、難度和坡度' : '') + '，馬上就能打。'; },
+          openCourse: '在 App 中加入球場',
+          haveApp: '還沒有 App？免費下載',
+          afterInstall: '安裝好 App 後，回到這裡點綠色按鈕。',
+          tripLabel: '高爾夫球旅',
+          tripStatus: function (scoring, rounds, finished) { return (scoring === 'n' ? '淨桿' : '史特伯福積分') + ' · ' + (finished ? '已結束' : rounds + ' 回合'); },
+          tripPlayer: '球員',
+          tripRound: function (n) { return 'R' + n; },
+          tripTotal: function (scoring) { return scoring === 'n' ? '淨桿' : '積分'; },
+          tripGet: '下次球旅也用它記分？免費下載 GolfAmigos'
         }
       };
 
-      var nav = (navigator.language || 'en').toLowerCase();
-      var lang = /^(nb|no|nn)/.test(nav) ? 'nb' : /^sv/.test(nav) ? 'sv' : /^da/.test(nav) ? 'da' : 'en';
+      // The first browser language the page speaks, as in the app: Norwegian (nb, no, nn) is nb, and
+      // Chinese only in Traditional characters (zh-Hant, or zh-TW, zh-HK and zh-MO without a script).
+      function pickLanguage(tags) {
+        for (var i = 0; i < tags.length; i++) {
+          var parts = String(tags[i] || '').replace(/_/g, '-').toLowerCase().split('-');
+          var code = parts[0];
+          if (code === 'nb' || code === 'no' || code === 'nn') return 'nb';
+          if (code === 'zh') {
+            var script = parts.filter(function (p) { return p.length === 4; })[0];
+            var hant = script ? script === 'hant' : parts.some(function (p) { return p === 'tw' || p === 'hk' || p === 'mo'; });
+            if (hant) return 'zh-Hant';
+            continue;
+          }
+          if (Object.prototype.hasOwnProperty.call(STRINGS, code)) return code;
+        }
+        return 'en';
+      }
+
+      var lang = pickLanguage(navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
       var t = STRINGS[lang];
       document.documentElement.lang = lang;
       Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) {
         var value = t[el.getAttribute('data-t')];
         if (typeof value === 'string') el.textContent = value;
       });
-      var titles = { nb: 'GolfAmigos – gratis scorekort for golf', sv: 'GolfAmigos – gratis scorekort för golf', da: 'GolfAmigos – gratis scorekort til golf', en: 'GolfAmigos – free golf scorecard' };
-      document.title = titles[lang];
+      document.title = t.title;
 
       var ua = navigator.userAgent || '';
       var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -285,7 +548,7 @@
       function formatDate(iso) {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return '';
         try {
-          return new Date(iso + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'short', year: 'numeric' });
+          return new Date(iso + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : lang === 'zh-Hant' ? 'zh-TW' : lang, { day: 'numeric', month: 'short', year: 'numeric' });
         } catch (e) { return iso; }
       }
 
@@ -341,7 +604,7 @@
         var head = el('tr');
         head.appendChild(el('th', null, '#'));
         head.appendChild(el('th', null, t.tripPlayer));
-        if (showRounds) for (var i = 0; i < rounds; i++) head.appendChild(el('th', null, t.tripRound + (i + 1)));
+        if (showRounds) for (var i = 0; i < rounds; i++) head.appendChild(el('th', null, t.tripRound(i + 1)));
         head.appendChild(el('th', null, t.tripTotal(scoring)));
         table.appendChild(head);
         rows.forEach(function (row, k) {
@@ -416,7 +679,9 @@
       } else {
         text('hero-label', t.courseLabel);
         text('hero-title', t.courseTitle(String(data.n || '').slice(0, 80)));
-        text('hero-body', t.courseBody(String(data.c || '').slice(0, 60), Array.isArray(data.h) ? data.h.length : 18));
+        // u: 1 marks a course with no real course rating, slope or stroke index yet (for example one found
+        // in the app's course directory): only the par is known, so the text promises nothing more.
+        text('hero-body', t.courseBody(String(data.c || '').slice(0, 60), Array.isArray(data.h) ? data.h.length : 18, data.u !== 1));
         text('open', t.openCourse);
       }
     })();

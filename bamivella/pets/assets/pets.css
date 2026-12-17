@@ -1,0 +1,23 @@
+/* Bamivella Pets – the pages under pets/. Loaded after ../assets/style.css.
+   Same system as Bamivella with caramel in place of dusty pink
+   (docs/DESIGN.md «Bamivella Pets», apps/pets/src/ui/theme.ts). */
+
+:root {
+  --bg: #F8F5EF;        /* cream */
+  --pink: #F4E9DC;      /* sand tint, Pets' "pink" */
+  --accent: #8A5F3A;    /* deep caramel, 5.1:1 on cream */
+  --brand-sage: #6B8F7A;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pink: #2D2A26;
+    --accent: #E3BC95;  /* light caramel */
+  }
+}
+
+.brand img { border-radius: 9px; }
+.eyebrow { color: var(--accent); }
+.pills li:nth-child(even) { background: var(--pink); }
+.hero-art img.pets-icon { width: min(240px, 60%); border-radius: 22%; box-shadow: 0 24px 60px rgba(107, 143, 122, 0.3); }
+.notice.draft { margin-top: 0; }

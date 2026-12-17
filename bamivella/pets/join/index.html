@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Join a household – Bamivella Pets</title>
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../assets/pets.css">
+  <!-- Opened when a Bamivella Pets invite link (<web>/pets/join#CODE, webBase()
+       in apps/pets/src/lib/links.ts) is tapped on a device without the app.
+       The code is read from the #fragment in the browser only; browsers never
+       send the fragment to the server. Nothing is stored or sent. -->
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="../"><img src="../assets/icon.png" width="36" height="36" alt="">bamivella pets</a>
+  </header>
+  <main class="wrap narrow doc">
+    <section lang="en" data-lang="en">
+      <p class="eyebrow">Household invite</p>
+      <h1>You are invited to a pet household in Bamivella Pets</h1>
+      <p class="lead">Install Bamivella Pets, open the Household tab, tap “Join a household” and type this code:</p>
+      <p class="code" data-code>—</p>
+      <p class="muted small" data-invalid hidden>This link has no valid code. Ask the person who invited you for the 12-character code.</p>
+      <p class="muted">If you have not added a pet yet, “Join a household” is also on the first screen. The code works once and expires 72 hours after it was made. It is never sent to this website.</p>
+      <p class="muted small">This code is for Bamivella Pets. It does not work in Bamivella, the family app.</p>
+      <p><a href="../">About Bamivella Pets</a> · <a href="../privacy/">Privacy</a></p>
+    </section>
+    <section lang="nb" data-lang="nb" hidden>
+      <p class="eyebrow">Invitasjon til husstanden</p>
+      <h1>Du er invitert til en husstand i Bamivella Pets</h1>
+      <p class="lead">Installer Bamivella Pets, åpne fanen Household, trykk «Join a household» og skriv inn denne koden:</p>
+      <p class="code" data-code>—</p>
+      <p class="muted small" data-invalid hidden>Lenken har ingen gyldig kode. Be den som inviterte deg om koden på 12 tegn.</p>
+      <p class="muted">Har du ikke lagt til et dyr ennå, finner du «Join a household» også på den første skjermen. Koden virker én gang og går ut 72 timer etter at den ble laget. Den sendes aldri til dette nettstedet. Appen er foreløpig på engelsk.</p>
+      <p class="muted small">Koden er til Bamivella Pets. Den virker ikke i Bamivella, familieappen.</p>
+      <p><a href="../" hreflang="en">Om Bamivella Pets</a> · <a href="../no/personvern/">Personvern</a></p>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var nb = /^(nb|nn|no)\b/i.test(navigator.language || '');
+      document.querySelectorAll('[data-lang]').forEach(function (s) { s.hidden = s.getAttribute('data-lang') !== (nb ? 'nb' : 'en'); });
+      if (nb) document.documentElement.lang = 'nb';
+      // Same reading as parseInviteCode in packages/sync/src/crypto.ts.
+      var raw = location.hash.slice(1).toUpperCase().replace(/[\s\-_.]/g, '').replace(/[IL]/g, '1').replace(/O/g, '0');
+      var ok = /^[0-9A-HJKMNP-TV-Z]{12}$/.test(raw);
+      document.querySelectorAll('[data-code]').forEach(function (el) { el.textContent = ok ? raw.match(/.{4}/g).join('-') : '—'; });
+      document.querySelectorAll('[data-invalid]').forEach(function (el) { el.hidden = ok; });
+    })();
+  </script>
+</body>
+</html>

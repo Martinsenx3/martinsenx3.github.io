@@ -16,4 +16,12 @@ Each course is `[osmId, name, town, lat, lon, holes, englishName?]`, where
 `[par, strokeIndex]` per hole (stroke index `0` when the map has none).
 Course Rating and Slope are not part of OpenStreetMap and not in these files.
 
+The greens for GPS distances are in `v1/g/<country>.json`, apart from the
+course list so a search does not download them: `g` maps each `osmId` to
+`[lat, lon, greens]`, where `greens` is a list of
+`[hole, frontLat, frontLon, backLat, backLon]`: where the hole's line of play,
+as mapped from tee to green, enters and leaves the green, as offsets from
+`lat, lon` in units of 0.00001°. A course has greens only where mappers have drawn
+the holes and greens, and only for hole numbers 1–18 used once on that course.
+
 Found a mistake? Fix it in OpenStreetMap; the next build picks it up.

@@ -23,5 +23,8 @@ course list so a search does not download them: `g` maps each `osmId` to
 as mapped from tee to green, enters and leaves the green, as offsets from
 `lat, lon` in units of 0.00001°. A course has greens only where mappers have drawn
 the holes and greens, and only for hole numbers 1–18 used once on that course.
+A hole belongs to the course whose area it lies in. Where course areas overlap, it
+goes with the holes it follows on from (each green next to the following tee), or
+to the course its `golf:course:name` names.
 
 Found a mistake? Fix it in OpenStreetMap; the next build picks it up.

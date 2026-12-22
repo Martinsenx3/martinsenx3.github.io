@@ -1,1 +1,6 @@
 google.com, pub-5614168243414616, DIRECT, f08c47fec0942fa0
+# Liftoff Monetize (Vungle)
+vungle.com, 6b2a6ad7dcb2a039ca71770c, DIRECT, c107d686becd2d77
+liftoff.ai, 6b2a6ad7dcb2a039ca71770c, DIRECT, c107d686becd2d77
+# InMobi
+inmobi.com, d129cb26e72e4413978afe5b0b224a55, DIRECT, 83e75a7ae333ca9d

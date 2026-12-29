@@ -1,0 +1,1 @@
+var t="CDFHJKLMNPRTVWX34679";function s(e,r=8){if(typeof e!="string"||e.length>40)return null;let n=e.toUpperCase().replace(/[\s\-–·.]/g,"");return n.length===r&&[...n].every(o=>t.includes(o))?n:null}var c=e=>e.replace(/(.{4})(?=.)/g,"$1 ");export{s as a,c as b};

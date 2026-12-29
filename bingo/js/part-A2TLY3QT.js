@@ -1,0 +1,1 @@
+function e(n){let t=n.wins[n.wins.length-1];return`${n.round}:${n.goal}:${t?.count}:${t?.guests.map(r=>r.name).join()}`}function o(n){return n.stage==="lobby"?"lobby":n.stage==="play"?`play:${n.settings.kind}`:`won:${e(n)}`}export{e as a,o as b};
